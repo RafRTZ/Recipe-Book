@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "acbd78edbe77",
+ "version": "fbb5adabe171",
  "cases": [
   {
    "name": "asian-salmon at 1",
@@ -3212,6 +3212,121 @@
    "unscaled": [
     "- Olive or canola oil, for brushing (Sausages with Peaches and Pickled Chiles)"
    ]
+  },
+  {
+   "name": "savory-granola at 1",
+   "items": [
+    {
+     "id": "savory-granola",
+     "servings": 1
+    }
+   ],
+   "scaled": [
+    "- 1/8 tsp black pepper (Savory Granola)",
+    "- 1/8 tsp dried oregano (Savory Granola)",
+    "- 1 egg whites (Savory Granola)",
+    "- 1/4 cup extra virgin olive oil (Savory Granola)",
+    "- 1/2 Tbsp garlic powder (Savory Granola)",
+    "- 1/4 cup organic rolled oats (Savory Granola)",
+    "- 1/4 cup puffed quinoa (optional) (Savory Granola)",
+    "- 1/4 cup pumpkin seeds (Savory Granola)",
+    "- 1/8 tsp sea salt (Savory Granola)",
+    "- 1/2 Tbsp sesame seeds (Savory Granola)",
+    "- 1/4 cup sliced almonds (Savory Granola)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "savory-granola at 3",
+   "items": [
+    {
+     "id": "savory-granola",
+     "servings": 3
+    }
+   ],
+   "scaled": [
+    "- 1/8 tsp black pepper (Savory Granola)",
+    "- 1/4 tsp dried oregano (Savory Granola)",
+    "- 1 egg whites (Savory Granola)",
+    "- 1/4 cup extra virgin olive oil (Savory Granola)",
+    "- 1/2 Tbsp garlic powder (Savory Granola)",
+    "- 1/2 cup organic rolled oats (Savory Granola)",
+    "- 1/4 cup puffed quinoa (optional) (Savory Granola)",
+    "- 1/4 cup pumpkin seeds (Savory Granola)",
+    "- 1/4 tsp sea salt (Savory Granola)",
+    "- 1/2 Tbsp sesame seeds (Savory Granola)",
+    "- 1/4 cup sliced almonds (Savory Granola)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "savory-granola at 7",
+   "items": [
+    {
+     "id": "savory-granola",
+     "servings": 7
+    }
+   ],
+   "scaled": [
+    "- 1/4 tsp black pepper (Savory Granola)",
+    "- 5/8 tsp dried oregano (Savory Granola)",
+    "- 2 egg whites (Savory Granola)",
+    "- 1/4 cup extra virgin olive oil (Savory Granola)",
+    "- 1 Tbsp garlic powder (Savory Granola)",
+    "- 1 cup organic rolled oats (Savory Granola)",
+    "- 1/2 cup puffed quinoa (optional) (Savory Granola)",
+    "- 1/2 cup pumpkin seeds (Savory Granola)",
+    "- 5/8 tsp sea salt (Savory Granola)",
+    "- 1 1/2 Tbsp sesame seeds (Savory Granola)",
+    "- 1/2 cup sliced almonds (Savory Granola)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "savory-granola at 12",
+   "items": [
+    {
+     "id": "savory-granola",
+     "servings": 12
+    }
+   ],
+   "scaled": [
+    "- 1/4 tsp black pepper (Savory Granola)",
+    "- 1 tsp dried oregano (Savory Granola)",
+    "- 2 egg whites (Savory Granola)",
+    "- 1/2 cup extra virgin olive oil (Savory Granola)",
+    "- 1 Tbsp garlic powder (Savory Granola)",
+    "- 1 1/2 cup organic rolled oats (Savory Granola)",
+    "- 1/2 cup puffed quinoa (optional) (Savory Granola)",
+    "- 1/2 cup pumpkin seeds (Savory Granola)",
+    "- 1 tsp sea salt (Savory Granola)",
+    "- 2 Tbsp sesame seeds (Savory Granola)",
+    "- 1/2 cup sliced almonds (Savory Granola)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "savory-granola at 24",
+   "items": [
+    {
+     "id": "savory-granola",
+     "servings": 24
+    }
+   ],
+   "scaled": [
+    "- 1/2 tsp black pepper (Savory Granola)",
+    "- 2 tsp dried oregano (Savory Granola)",
+    "- 4 egg whites (Savory Granola)",
+    "- 3/4 cup extra virgin olive oil (Savory Granola)",
+    "- 2 Tbsp garlic powder (Savory Granola)",
+    "- 3 cup organic rolled oats (Savory Granola)",
+    "- 1 cup puffed quinoa (optional) (Savory Granola)",
+    "- 1 cup pumpkin seeds (Savory Granola)",
+    "- 2 tsp sea salt (Savory Granola)",
+    "- 4 Tbsp sesame seeds (Savory Granola)",
+    "- 1 cup sliced almonds (Savory Granola)"
+   ],
+   "unscaled": []
   },
   {
    "name": "seared-tuna-with-citrus-soy at 1",
@@ -6693,10 +6808,47 @@
    ]
   },
   {
-   "name": "sausages-with-peaches-and-pickled-chiles at 3 + seared-tuna-with-citrus-soy at 5",
+   "name": "sausages-with-peaches-and-pickled-chiles at 3 + savory-granola at 5",
    "items": [
     {
      "id": "sausages-with-peaches-and-pickled-chiles",
+     "servings": 3
+    },
+    {
+     "id": "savory-granola",
+     "servings": 5
+    }
+   ],
+   "scaled": [
+    "- 3 Tbsp apple cider vinegar (Sausages with Peaches and Pickled Chiles)",
+    "- 1/8 tsp black pepper (Savory Granola)",
+    "- 3 Tbsp distilled white vinegar (Sausages with Peaches and Pickled Chiles)",
+    "- 1/2 tsp dried oregano (Savory Granola)",
+    "- 1 egg whites (Savory Granola)",
+    "- 1/4 cup extra virgin olive oil (Savory Granola)",
+    "- 1/2 Tbsp garlic powder (Savory Granola)",
+    "- 1 1/4 lb Italian sausages (pork or chicken) (Sausages with Peaches and Pickled Chiles)",
+    "- 2 jalapeño (Sausages with Peaches and Pickled Chiles)",
+    "- 1 1/8 tsp kosher or sea salt (Sausages with Peaches and Pickled Chiles)",
+    "- 3/4 cup organic rolled oats (Savory Granola)",
+    "- 3 peaches (Sausages with Peaches and Pickled Chiles)",
+    "- 1/4 cup puffed quinoa (optional) (Savory Granola)",
+    "- 1/4 cup pumpkin seeds (Savory Granola)",
+    "- 1/2 tsp sea salt (Savory Granola)",
+    "- 1 Tbsp sesame seeds (Savory Granola)",
+    "- 1/4 cup sliced almonds (Savory Granola)",
+    "- 2 small onion (Sausages with Peaches and Pickled Chiles)",
+    "- 2 1/2 Tbsp sorghum syrup or molasses (Sausages with Peaches and Pickled Chiles)"
+   ],
+   "unscaled": [
+    "- Olive or canola oil, for brushing (Sausages with Peaches and Pickled Chiles)"
+   ]
+  },
+  {
+   "name": "savory-granola at 3 + seared-tuna-with-citrus-soy at 5",
+   "items": [
+    {
+     "id": "savory-granola",
      "servings": 3
     },
     {
@@ -6705,19 +6857,23 @@
     }
    ],
    "scaled": [
-    "- 3 Tbsp apple cider vinegar (Sausages with Peaches and Pickled Chiles)",
-    "- 3 Tbsp distilled white vinegar (Sausages with Peaches and Pickled Chiles)",
+    "- 1/8 tsp black pepper (Savory Granola)",
+    "- 1/4 tsp dried oregano (Savory Granola)",
+    "- 1 egg whites (Savory Granola)",
+    "- 1/4 cup extra virgin olive oil (Savory Granola)",
     "- 1 1/2 Tbsp fresh lemon juice (Seared Tuna with Citrus Soy)",
     "- 2 1/2 Tbsp fresh orange juice (Seared Tuna with Citrus Soy)",
+    "- 1/2 Tbsp garlic powder (Savory Granola)",
     "- 3/8 tsp ground coriander (Seared Tuna with Citrus Soy)",
-    "- 1 1/4 lb Italian sausages (pork or chicken) (Sausages with Peaches and Pickled Chiles)",
-    "- 3 jalapeño (Sausages with Peaches and Pickled Chiles, Seared Tuna with Citrus Soy)",
-    "- 1 1/8 tsp kosher or sea salt (Sausages with Peaches and Pickled Chiles)",
+    "- 1 jalapeño (Seared Tuna with Citrus Soy)",
     "- 1/2 cup mirin (Seared Tuna with Citrus Soy)",
-    "- 3 peaches (Sausages with Peaches and Pickled Chiles)",
-    "- 2 small onion (Sausages with Peaches and Pickled Chiles)",
+    "- 1/2 cup organic rolled oats (Savory Granola)",
+    "- 1/4 cup puffed quinoa (optional) (Savory Granola)",
+    "- 1/4 cup pumpkin seeds (Savory Granola)",
+    "- 1/4 tsp sea salt (Savory Granola)",
+    "- 1/2 Tbsp sesame seeds (Savory Granola)",
+    "- 1/4 cup sliced almonds (Savory Granola)",
     "- 2 small shallot (Seared Tuna with Citrus Soy)",
-    "- 2 1/2 Tbsp sorghum syrup or molasses (Sausages with Peaches and Pickled Chiles)",
     "- 3/4 cup soy sauce (Seared Tuna with Citrus Soy)",
     "- 2 (3-inch) strip of lemon zest (Seared Tuna with Citrus Soy)",
     "- 1 1/4 tsp sugar (Seared Tuna with Citrus Soy)",
@@ -6725,7 +6881,6 @@
     "- 1 1/2 Tbsp vegetable oil (Seared Tuna with Citrus Soy)"
    ],
    "unscaled": [
-    "- Olive or canola oil, for brushing (Sausages with Peaches and Pickled Chiles)",
     "- Salt and freshly ground pepper (Seared Tuna with Citrus Soy)"
    ]
   },
@@ -7609,6 +7764,10 @@
      "servings": 3
     },
     {
+     "id": "savory-granola",
+     "servings": 3
+    },
+    {
      "id": "seared-tuna-with-citrus-soy",
      "servings": 3
     },
@@ -7715,7 +7874,7 @@
     "- 1/4 lb bean sprouts (Pho Bo)",
     "- 1/2 lb beef brisket or chuck roast (Pho Bo)",
     "- 2 lb beef marrow bones (Pho Bo)",
-    "- 3/4 tsp black pepper (Banh Mi with Viet Fries)",
+    "- 7/8 tsp black pepper (Banh Mi with Viet Fries, Savory Granola)",
     "- 3/4 cup black quinoa (Salmon and Quinoa)",
     "- 3 oz blue cheese (Steak Salad with Arugula and Blue Cheese)",
     "- 18 oz boneless (Chicken Curry Roasted Acorn Squash)",
@@ -7777,7 +7936,7 @@
     "- 3 Tbsp distilled white vinegar (Sausages with Peaches and Pickled Chiles)",
     "- 3 dozen wings (Buffalo Wings)",
     "- 1/2 cup dried cranberries (Granola)",
-    "- 1 tsp dried oregano (Shrimp Fra Diavolo, Shrimp Saganaki)",
+    "- 1 1/4 tsp dried oregano (Savory Granola, Shrimp Fra Diavolo, Shrimp Saganaki)",
     "- 3/4 lb dried rice noodles (Pho Bo)",
     "- 1 oz dried shrimp (Pho Bo)",
     "- 1/4 cup dried sweet cherries (Granola with Quinoa and Cherries)",
@@ -7788,10 +7947,11 @@
     "- 1 Tbsp dry yeast (Pizza Dough and White Pizza)",
     "- 1 1/2 Tbsp dukkah (Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 1 egg white (Sourdough Bagels)",
-    "- 1 egg whites (Meringues)",
+    "- 1 egg whites (Meringues, Savory Granola)",
     "- 1 1/2 lb eggplant (Rustic Heirloom Polenta with Eggplant Sauce)",
     "- 3 eggs (Sourdough Pancakes)",
     "- 1 English cucumber (Vietnamese Summer Rolls)",
+    "- 1/4 cup extra virgin olive oil (Savory Granola)",
     "- 3/4 cup extra-virgin olive oil (Chopped Kale with Hot Pepper Vinegar, Quinoa Salad with Kale, Pine Nuts, and Parmesan, Shrimp Saganaki, Spicy Ribeye Steaks, White Pizza (Ryan's))",
     "- 1/2 lb eye of round (Pho Bo)",
     "- 11 oz feta (Rustic Heirloom Polenta with Eggplant Sauce, Shrimp Saganaki, Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
@@ -7830,7 +7990,7 @@
     "- 1/4 cup frozen lemonade concentrate (Sangria)",
     "- 2 lb frozen wing pieces (par-boiled) (Chicken With Bourbon Marinade)",
     "- 68 clove garlic (Banh Mi with Viet Fries, Buffalo Wings, Chopped Kale with Hot Pepper Vinegar, Pizza Dough and White Pizza, Pumpkin Soup, Shrimp Fra Diavolo, Shrimp Saganaki, Shrimp in Tamarind Sauce, Stir Fry Baby Bok Choy, White Pizza (Ryan's))",
-    "- 3/8 tsp garlic powder (or to taste) (Chicken With Bourbon Marinade)",
+    "- 1/2 Tbsp garlic powder (or to taste) (Chicken With Bourbon Marinade, Savory Granola)",
     "- 2 garlic scape (Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 1 tsp ginger juice (grate the ginger on a microplane, then squeeze out the juice) (Tangerines in Ginger Syrup)",
     "- 1/2 cup golden raisins (Chicken Curry Roasted Acorn Squash)",
@@ -7919,6 +8079,7 @@
     "- 1 tsp orange blossom water (also called orange flower water or just orange water) (Tangerines in Ginger Syrup)",
     "- 1/4 cup orange juice (Sangria)",
     "- 1 oranges (Sangria)",
+    "- 1/2 cup organic rolled oats (Savory Granola)",
     "- 1/4 cup orzo (Grandma's Chili)",
     "- 1/4 cup oyster sauce (Stir-Fried Brussels Sprouts with Garlic and Chile)",
     "- 1 Tbsp packed dark brown sugar (Granola with Quinoa and Cherries)",
@@ -7942,7 +8103,9 @@
     "- 2 potato (Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 1 package powdered chili (Grandma's Chili)",
     "- 1/2 cup powdered sugar (Sourdough Cinnamon Rolls, Tangerines in Ginger Syrup)",
+    "- 1/4 cup puffed quinoa (optional) (Savory Granola)",
     "- 1/4 cup pumpkin purée (Grandma's Chili)",
+    "- 1/4 cup pumpkin seeds (Savory Granola)",
     "- 1 1/2 lb purple potatoes (Nicoise Pacific Cod with Crispy Purple Potatoes)",
     "- 1/4 cup quinoa (Granola with Quinoa and Cherries)",
     "- 2 red bell pepper (Chicken Curry Roasted Acorn Squash)",
@@ -7960,11 +8123,12 @@
     "- 2 1/2 Tbsp salt (Baja Fish Tacos and Slaw, Easy Artisan Bread, Pho Bo, Pizza Dough and White Pizza, Pumpkin Soup, Rustic Heirloom Polenta with Eggplant Sauce, Sourdough Crumpets (Samantha cakes), Sourdough Pancakes)",
     "- 3 g salt (Sourdough Bread)",
     "- 7 scallions (Shrimp Saganaki, Steak Salad with Arugula and Blue Cheese, Stir Fry Baby Bok Choy)",
-    "- 2 1/4 tsp SEA salt (or to taste) (Guacamole, Meringues, Shrimp Fra Diavolo, Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
+    "- 2 1/2 tsp SEA salt (or to taste) (Guacamole, Meringues, Savory Granola, Shrimp Fra Diavolo, Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 1 seedless cucumber (Honey Soy Tuna with Asian Cucumber Salad)",
     "- 2 serrano chiles (Chopped Kale with Hot Pepper Vinegar)",
     "- 1 serrano peppers (jalapenos will do) (Guacamole)",
     "- 6 tsp sesame oil (Banh Mi with Viet Fries)",
+    "- 1/2 Tbsp sesame seeds (Savory Granola)",
     "- 2 shallot (Baja Fish Tacos and Slaw, Shrimp in Tamarind Sauce)",
     "- 2 shallots (Stir-Fried Brussels Sprouts with Garlic and Chile)",
     "- 3 sheets round rice paper (Vietnamese Summer Rolls)",
@@ -7976,7 +8140,7 @@
     "- 3/4 cup shredded parmesan cheese (Kale Salad with Lemon and Parmesan)",
     "- 1/4 lb sirloin (Grandma's Chili)",
     "- 3/4 lb skirt or flank steak (Steak Salad with Arugula and Blue Cheese)",
-    "- 1/4 cup sliced almonds (Granola)",
+    "- 1/2 cup sliced almonds (Granola, Savory Granola)",
     "- 2 small acorn squash (Chicken Curry Roasted Acorn Squash)",
     "- 3 small baguette or Mexican bolillo (Banh Mi with Viet Fries)",
     "- 1 small cinnamon stick (Pho Bo)",
@@ -8230,6 +8394,10 @@
      "servings": 2
     },
     {
+     "id": "savory-granola",
+     "servings": 12
+    },
+    {
      "id": "seared-tuna-with-citrus-soy",
      "servings": 4
     },
@@ -8336,7 +8504,7 @@
     "- 1/2 lb bean sprouts (Pho Bo)",
     "- 1 lb beef brisket or chuck roast (Pho Bo)",
     "- 5 lb beef marrow bones (Pho Bo)",
-    "- 1/4 tsp black pepper (Banh Mi with Viet Fries)",
+    "- 1/2 tsp black pepper (Banh Mi with Viet Fries, Savory Granola)",
     "- 1 cup black quinoa (Salmon and Quinoa)",
     "- 2 oz blue cheese (Steak Salad with Arugula and Blue Cheese)",
     "- 12 oz boneless (Chicken Curry Roasted Acorn Squash)",
@@ -8398,7 +8566,7 @@
     "- 2 Tbsp distilled white vinegar (Sausages with Peaches and Pickled Chiles)",
     "- 3 dozen wings (Buffalo Wings)",
     "- 2 cup dried cranberries (Granola)",
-    "- 1 1/4 tsp dried oregano (Shrimp Fra Diavolo, Shrimp Saganaki)",
+    "- 2 1/4 tsp dried oregano (Savory Granola, Shrimp Fra Diavolo, Shrimp Saganaki)",
     "- 2 lb dried rice noodles (Pho Bo)",
     "- 1 oz dried shrimp (Pho Bo)",
     "- 1/2 cup dried sweet cherries (Granola with Quinoa and Cherries)",
@@ -8409,10 +8577,11 @@
     "- 1 Tbsp dry yeast (Pizza Dough and White Pizza)",
     "- 1 Tbsp dukkah (Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 1 egg white (Sourdough Bagels)",
-    "- 4 egg whites (Meringues)",
+    "- 6 egg whites (Meringues, Savory Granola)",
     "- 1 lb eggplant (Rustic Heirloom Polenta with Eggplant Sauce)",
     "- 3 eggs (Sourdough Pancakes)",
     "- 1 English cucumber (Vietnamese Summer Rolls)",
+    "- 1/2 cup extra virgin olive oil (Savory Granola)",
     "- 1 1/4 cup extra-virgin olive oil (Chopped Kale with Hot Pepper Vinegar, Quinoa Salad with Kale, Pine Nuts, and Parmesan, Shrimp Saganaki, Spicy Ribeye Steaks, White Pizza (Ryan's))",
     "- 1 lb eye of round (Pho Bo)",
     "- 9 oz feta (Rustic Heirloom Polenta with Eggplant Sauce, Shrimp Saganaki, Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
@@ -8451,7 +8620,7 @@
     "- 1 1/2 cup frozen lemonade concentrate (Sangria)",
     "- 5 lb frozen wing pieces (par-boiled) (Chicken With Bourbon Marinade)",
     "- 49 clove garlic (Banh Mi with Viet Fries, Buffalo Wings, Chopped Kale with Hot Pepper Vinegar, Pizza Dough and White Pizza, Pumpkin Soup, Shrimp Fra Diavolo, Shrimp Saganaki, Shrimp in Tamarind Sauce, Stir Fry Baby Bok Choy, White Pizza (Ryan's))",
-    "- 1 tsp garlic powder (or to taste) (Chicken With Bourbon Marinade)",
+    "- 1 1/2 Tbsp garlic powder (or to taste) (Chicken With Bourbon Marinade, Savory Granola)",
     "- 1 garlic scape (Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 2 tsp ginger juice (grate the ginger on a microplane, then squeeze out the juice) (Tangerines in Ginger Syrup)",
     "- 1/4 cup golden raisins (Chicken Curry Roasted Acorn Squash)",
@@ -8540,6 +8709,7 @@
     "- 2 tsp orange blossom water (also called orange flower water or just orange water) (Tangerines in Ginger Syrup)",
     "- 1 1/2 cup orange juice (Sangria)",
     "- 4 oranges (Sangria)",
+    "- 1 1/2 cup organic rolled oats (Savory Granola)",
     "- 1 cup orzo (Grandma's Chili)",
     "- 1/4 cup oyster sauce (Stir-Fried Brussels Sprouts with Garlic and Chile)",
     "- 3 Tbsp packed dark brown sugar (Granola with Quinoa and Cherries)",
@@ -8563,7 +8733,9 @@
     "- 1 potato (Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 2 package powdered chili (Grandma's Chili)",
     "- 1 1/4 cup powdered sugar (Sourdough Cinnamon Rolls, Tangerines in Ginger Syrup)",
+    "- 1/2 cup puffed quinoa (optional) (Savory Granola)",
     "- 1 cup pumpkin purée (Grandma's Chili)",
+    "- 1/2 cup pumpkin seeds (Savory Granola)",
     "- 1 lb purple potatoes (Nicoise Pacific Cod with Crispy Purple Potatoes)",
     "- 1/2 cup quinoa (Granola with Quinoa and Cherries)",
     "- 1 red bell pepper (Chicken Curry Roasted Acorn Squash)",
@@ -8581,11 +8753,12 @@
     "- 4 1/2 Tbsp salt (Baja Fish Tacos and Slaw, Easy Artisan Bread, Pho Bo, Pizza Dough and White Pizza, Pumpkin Soup, Rustic Heirloom Polenta with Eggplant Sauce, Sourdough Crumpets (Samantha cakes), Sourdough Pancakes)",
     "- 20 g salt (Sourdough Bread)",
     "- 8 scallions (Shrimp Saganaki, Steak Salad with Arugula and Blue Cheese, Stir Fry Baby Bok Choy)",
-    "- 4 5/8 tsp SEA salt (or to taste) (Guacamole, Meringues, Shrimp Fra Diavolo, Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
+    "- 5 5/8 tsp SEA salt (or to taste) (Guacamole, Meringues, Savory Granola, Shrimp Fra Diavolo, Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 1 seedless cucumber (Honey Soy Tuna with Asian Cucumber Salad)",
     "- 2 serrano chiles (Chopped Kale with Hot Pepper Vinegar)",
     "- 4 serrano peppers (jalapenos will do) (Guacamole)",
     "- 2 tsp sesame oil (Banh Mi with Viet Fries)",
+    "- 2 Tbsp sesame seeds (Savory Granola)",
     "- 2 shallot (Baja Fish Tacos and Slaw, Shrimp in Tamarind Sauce)",
     "- 2 shallots (Stir-Fried Brussels Sprouts with Garlic and Chile)",
     "- 4 sheets round rice paper (Vietnamese Summer Rolls)",
@@ -8597,7 +8770,7 @@
     "- 1 cup shredded parmesan cheese (Kale Salad with Lemon and Parmesan)",
     "- 1 lb sirloin (Grandma's Chili)",
     "- 1/2 lb skirt or flank steak (Steak Salad with Arugula and Blue Cheese)",
-    "- 1 cup sliced almonds (Granola)",
+    "- 1 1/2 cup sliced almonds (Granola, Savory Granola)",
     "- 1 small acorn squash (Chicken Curry Roasted Acorn Squash)",
     "- 1 small baguette or Mexican bolillo (Banh Mi with Viet Fries)",
     "- 1 small cinnamon stick (Pho Bo)",

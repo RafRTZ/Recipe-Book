@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "acbd78edbe77",
- "updated": "2026-11-30",
- "count": 48,
+ "version": "fbb5adabe171",
+ "updated": "2026-12-07",
+ "count": 49,
  "categories": [
   "Seafood",
   "Poultry",
@@ -5406,6 +5406,201 @@
    ],
    "steps_html": "<ol><li>In a 1-quart jar or bowl, shake or stir both vinegars, the sorghum, the salt, and 1/4 cup water until the salt dissolves. Add the jalapeño and onion, cover, and leave at room temperature at least 30 minutes, or up to about an hour.</li><li>Heat a grill or grill pan and oil the grate. Grill the sausages over moderate heat, turning, until lightly charred and cooked through, 10 to 12 minutes.</li><li>Rest the sausages on a cutting board 5 minutes, then slice thinly on the bias.</li><li>Lay the peach slices on a platter, top with the sausage and some of the pickled jalapeño and onion, and drizzle with a little of the pickling liquid. Serve the rest of the pickles on the side.</li></ol>",
    "notes_html": "<ul><li>MEEL is the meal-kit service named on the card (the Evernote tag \"meel\" was the service name). This was the week's \"Meel 1\"; the card credits Tandy Wilson / City House as the recipe origin.</li><li>The 1/4 cup water for the brine is in the steps, not the ingredient list.</li><li>The second image is a camera-roll photo of the finished plate taken the evening of 2016-08-16: red onion in the pickle, served with a kale salad.</li></ul>",
+   "sections": []
+  },
+  {
+   "id": "savory-granola",
+   "title": "Savory Granola",
+   "category": "Appetizers and Dips",
+   "tags": [
+    "granola",
+    "savory",
+    "snack",
+    "salad-topper",
+    "oats",
+    "pumpkin-seeds",
+    "almonds",
+    "sesame",
+    "quinoa",
+    "make-ahead"
+   ],
+   "serves": 12,
+   "serves_basis": "estimated",
+   "yield": "",
+   "time": "about 40 min plus cooling",
+   "source": "Ms. Holly, Quinn's teacher (handwritten recipe card)",
+   "source_url": "",
+   "status": "complete",
+   "description": "Oats, pumpkin seeds, almonds, and sesame seeds tossed with egg white, olive oil, garlic powder, and oregano, then baked flat on one sheet for salads or snacking.",
+   "ingredients": [
+    {
+     "text": "1 1/2 cups organic rolled oats",
+     "qty": [
+      3,
+      2
+     ],
+     "unit": "cup",
+     "unit_text": "cups",
+     "item": "organic rolled oats",
+     "item_scaled": "organic rolled oats",
+     "size": "",
+     "key": "organic rolled oats",
+     "family": "vol",
+     "shop_item": "organic rolled oats"
+    },
+    {
+     "text": "1/2 cup pumpkin seeds",
+     "qty": [
+      1,
+      2
+     ],
+     "unit": "cup",
+     "unit_text": "cup",
+     "item": "pumpkin seeds",
+     "item_scaled": "pumpkin seeds",
+     "size": "",
+     "key": "pumpkin seeds",
+     "family": "vol",
+     "shop_item": "pumpkin seeds"
+    },
+    {
+     "text": "1/2 cup sliced almonds",
+     "qty": [
+      1,
+      2
+     ],
+     "unit": "cup",
+     "unit_text": "cup",
+     "item": "sliced almonds",
+     "item_scaled": "sliced almonds",
+     "size": "",
+     "key": "sliced almonds",
+     "family": "vol",
+     "shop_item": "sliced almonds"
+    },
+    {
+     "text": "1/2 cup puffed quinoa (optional)",
+     "qty": [
+      1,
+      2
+     ],
+     "unit": "cup",
+     "unit_text": "cup",
+     "item": "puffed quinoa (optional)",
+     "item_scaled": "puffed quinoa (optional)",
+     "size": "",
+     "key": "puffed quinoa",
+     "family": "vol",
+     "shop_item": "puffed quinoa (optional)"
+    },
+    {
+     "text": "2 Tbsp sesame seeds",
+     "qty": [
+      2,
+      1
+     ],
+     "unit": "Tbsp",
+     "unit_text": "Tbsp",
+     "item": "sesame seeds",
+     "item_scaled": "sesame seeds",
+     "size": "",
+     "key": "sesame seeds",
+     "family": "vol",
+     "shop_item": "sesame seeds"
+    },
+    {
+     "text": "2 egg whites",
+     "qty": [
+      2,
+      1
+     ],
+     "unit": null,
+     "unit_text": "",
+     "item": "egg whites",
+     "item_scaled": "egg whites",
+     "size": "",
+     "key": "egg whites",
+     "family": null,
+     "shop_item": "egg whites"
+    },
+    {
+     "text": "1/3 cup extra virgin olive oil",
+     "qty": [
+      1,
+      3
+     ],
+     "unit": "cup",
+     "unit_text": "cup",
+     "item": "extra virgin olive oil",
+     "item_scaled": "extra virgin olive oil",
+     "size": "",
+     "key": "extra virgin olive oil",
+     "family": "vol",
+     "shop_item": "extra virgin olive oil"
+    },
+    {
+     "text": "1 Tbsp garlic powder",
+     "qty": [
+      1,
+      1
+     ],
+     "unit": "Tbsp",
+     "unit_text": "Tbsp",
+     "item": "garlic powder",
+     "item_scaled": "garlic powder",
+     "size": "",
+     "key": "garlic powder",
+     "family": "vol",
+     "shop_item": "garlic powder"
+    },
+    {
+     "text": "1 tsp sea salt",
+     "qty": [
+      1,
+      1
+     ],
+     "unit": "tsp",
+     "unit_text": "tsp",
+     "item": "sea salt",
+     "item_scaled": "sea salt",
+     "size": "",
+     "key": "sea salt",
+     "family": "vol",
+     "shop_item": "sea salt"
+    },
+    {
+     "text": "1 tsp dried oregano",
+     "qty": [
+      1,
+      1
+     ],
+     "unit": "tsp",
+     "unit_text": "tsp",
+     "item": "dried oregano",
+     "item_scaled": "dried oregano",
+     "size": "",
+     "key": "dried oregano",
+     "family": "vol",
+     "shop_item": "dried oregano"
+    },
+    {
+     "text": "1/4 tsp black pepper",
+     "qty": [
+      1,
+      4
+     ],
+     "unit": "tsp",
+     "unit_text": "tsp",
+     "item": "black pepper",
+     "item_scaled": "black pepper",
+     "size": "",
+     "key": "black pepper",
+     "family": "vol",
+     "shop_item": "black pepper"
+    }
+   ],
+   "steps_html": "<ol><li>Preheat oven to 350 F. Line baking sheet with parchment paper.</li><li>Combine oats, pumpkin seeds, almonds, quinoa, and sesame seeds in large bowl.</li><li>In small bowl, whisk egg whites, olive oil, garlic, salt, oregano, and pepper. Pour wet ingredients into the dry and mix till coated.</li><li>Spread on baking sheet and flatten.</li><li>Bake for 30 mins. Stir about halfway through.</li><li>Let cool!</li></ol>",
+   "notes_html": "<ul><li>Garlic powder: 1 Tbsp is as written on the card (\"1 tablesp.\"). It is a generous amount, but the card is clear that it means a tablespoon.</li><li>In the steps, \"garlic\" is the garlic powder and \"quinoa\" is the puffed quinoa. The quinoa is optional; without it, leave it out of step 2.</li><li>Ms. Holly's card says it is great in salad or on its own.</li><li>Serves estimate: about 3 cups of dry ingredients (3 cups plus 2 Tbsp before baking) at about 1/4 cup per serving, as a salad topper or snack. The card leaves serves, prep time, and total time blank.</li><li>Time: the card gives only the 30-minute bake at 350 F; about 10 minutes to mix is added, and cooling is extra.</li></ul>",
    "sections": []
   },
   {
