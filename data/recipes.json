@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "fbb5adabe171",
- "updated": "2026-12-07",
- "count": 49,
+ "version": "744948b6d951",
+ "updated": "2026-12-11",
+ "count": 50,
  "categories": [
   "Seafood",
   "Poultry",
@@ -979,6 +979,165 @@
    ],
    "steps_html": "<p><strong>Barbecued pork (make ahead):</strong></p><ol><li>Cut the pork loin lengthwise into 4 long pieces, about 6 x 2 inches. Mix the marinade in a zip-top bag, add the pork, and marinate 30 minutes to 6 hours.</li><li>Grill or broil, basting with the marinade, until glazed and lightly charred and about 145 F inside.</li><li>Rest 10 minutes, then slice thinly across the grain.</li></ol><p><strong>Daikon and carrot pickle:</strong></p><ol start=\"4\"><li>Stir the lime juice and sugar in a bowl until the sugar dissolves. Add the fish sauce and chili-garlic, then the carrot and daikon, and mix well.</li><li>Let sit about an hour for the best flavor. Leftovers keep in a glass jar in the fridge up to a month.</li></ol><p><strong>Viet fries:</strong></p><ol start=\"6\"><li>Heat the oil in a wok to about 350 F and fry the fries in batches until golden. Drain on paper towels.</li><li>Pour the oil out of the wok and save it for another use. Turn the heat to low, add the butter and garlic, and stir-fry until the garlic is golden, without burning it.</li><li>Toss the fries back in with the garlic, add the cilantro, salt, and pepper, toss to coat, and drain on fresh paper towels.</li></ol><p><strong>Sandwich:</strong></p><ol start=\"9\"><li>Split the baguette lengthwise without cutting all the way through. Warm it in the oven or char it on a grill.</li><li>Spread mayonnaise on both cut sides and sprinkle with a little soy sauce. Layer everything else on the bottom half, cut the sandwich in half, and serve with the fries.</li></ol>",
    "notes_html": "<ul><li>Batch sizes: the sandwich makes 1, but the barbecued pork (2 lb loin), the pickle (about 3 cups), and the fries (1 lb) are sized for more than one sandwich. Scale the sandwich section by sandwiches; the others are batches.</li><li>The same barbecued pork goes into the Vietnamese Summer Rolls card; the handout's note to the instructor says to make it ahead of class.</li><li>\"Maggie Seasoning\" on the handout is almost certainly Maggi brand seasoning sauce.</li><li>The handout spells it both \"banh mi\" and \"bahn mi\"; teaspoon is \"t.\" and tablespoon \"T.\" there, tsp and Tbsp here.</li><li>The rest of the class menu has its own cards: Vietnamese Summer Rolls, Pho Bo, Shrimp in Tamarind Sauce, and Tangerines in Ginger Syrup.</li></ul>",
+   "sections": []
+  },
+  {
+   "id": "brown-sugar-vanilla-chai-latte",
+   "title": "Brown Sugar Vanilla Chai Latte",
+   "category": "Drinks",
+   "tags": [
+    "drink",
+    "chai",
+    "latte",
+    "tea",
+    "brown sugar",
+    "vanilla",
+    "make-ahead"
+   ],
+   "serves": 5,
+   "serves_basis": "stated",
+   "yield": "about 5 to 7 lattes (about 280-300 g syrup)",
+   "time": "15 min",
+   "source": "Ryan's text, 2026-12-10",
+   "source_url": "",
+   "status": "complete",
+   "description": "A homemade dark brown sugar and vanilla chai syrup, kept in the fridge for up to a week, stirred into steamed whole milk.",
+   "ingredients": [
+    {
+     "heading": "For the chai syrup"
+    },
+    {
+     "text": "1 cup water (240 g)",
+     "qty": [
+      1,
+      1
+     ],
+     "unit": "cup",
+     "unit_text": "cup",
+     "item": "water (240 g)",
+     "item_scaled": "water",
+     "size": "",
+     "key": "water",
+     "family": "vol",
+     "shop_item": "water"
+    },
+    {
+     "text": "8 chai black tea bags",
+     "qty": [
+      8,
+      1
+     ],
+     "unit": null,
+     "unit_text": "",
+     "item": "chai black tea bags",
+     "item_scaled": "chai black tea bags",
+     "size": "",
+     "key": "chai black tea bags",
+     "family": null,
+     "shop_item": "chai black tea bags"
+    },
+    {
+     "text": "1/2 cup packed dark brown sugar (110 g)",
+     "qty": [
+      1,
+      2
+     ],
+     "unit": "cup",
+     "unit_text": "cup",
+     "item": "packed dark brown sugar (110 g)",
+     "item_scaled": "packed dark brown sugar",
+     "size": "",
+     "key": "packed dark brown sugar",
+     "family": "vol",
+     "shop_item": "packed dark brown sugar"
+    },
+    {
+     "text": "1 tsp pure vanilla extract",
+     "qty": [
+      1,
+      1
+     ],
+     "unit": "tsp",
+     "unit_text": "tsp",
+     "item": "pure vanilla extract",
+     "item_scaled": "pure vanilla extract",
+     "size": "",
+     "key": "pure vanilla extract",
+     "family": "vol",
+     "shop_item": "pure vanilla extract"
+    },
+    {
+     "text": "1 cinnamon stick (optional)",
+     "qty": [
+      1,
+      1
+     ],
+     "unit": null,
+     "unit_text": "",
+     "item": "cinnamon stick (optional)",
+     "item_scaled": "cinnamon stick (optional)",
+     "size": "",
+     "key": "cinnamon stick",
+     "family": null,
+     "shop_item": "cinnamon stick (optional)"
+    },
+    {
+     "text": "3 thin slices of fresh ginger (optional)",
+     "qty": [
+      3,
+      1
+     ],
+     "unit": null,
+     "unit_text": "",
+     "item": "thin slices of fresh ginger (optional)",
+     "item_scaled": "thin slices of fresh ginger (optional)",
+     "size": "",
+     "key": "thin slices of fresh ginger",
+     "family": null,
+     "shop_item": "thin slices of fresh ginger (optional)"
+    },
+    {
+     "text": "3 cardamom pods, lightly crushed (optional)",
+     "qty": [
+      3,
+      1
+     ],
+     "unit": null,
+     "unit_text": "",
+     "item": "cardamom pods, lightly crushed (optional)",
+     "item_scaled": "cardamom pods, lightly crushed (optional)",
+     "size": "",
+     "key": "cardamom pods",
+     "family": null,
+     "shop_item": "cardamom pods"
+    },
+    {
+     "text": "Small pinch of sea salt"
+    },
+    {
+     "heading": "For the lattes"
+    },
+    {
+     "text": "1200 g whole milk (240 g per latte)",
+     "qty": [
+      1200,
+      1
+     ],
+     "unit": "g",
+     "unit_text": "g",
+     "item": "whole milk (240 g per latte)",
+     "item_scaled": "whole milk",
+     "size": "",
+     "key": "whole milk",
+     "family": "g",
+     "shop_item": "whole milk"
+    },
+    {
+     "text": "Ground cinnamon for garnish"
+    }
+   ],
+   "steps_html": "<p><strong>Chai syrup:</strong></p><ol><li>Combine water, brown sugar, cinnamon stick, ginger, and cardamom in a small saucepan.</li><li>Bring to a gentle simmer, stirring until the sugar dissolves.</li><li>Simmer for 5 minutes.</li><li>Remove from heat, add the chai tea bags, and cover.</li><li>Allow to steep for 8-10 minutes.</li><li>Remove the tea bags and strain out the whole spices.</li><li>Stir in the vanilla extract and pinch of sea salt.</li><li>Allow to cool and transfer to a clean glass bottle or jar. Refrigerate.</li></ol><p><strong>Hot chai latte (one at a time):</strong></p><ol><li>Add 45 g of the chai syrup to a mug.</li><li>Steam 240 g whole milk to 140-150°F, creating a silky microfoam.</li><li>Pour the steamed milk over the syrup.</li><li>Gently swirl to combine.</li><li>Finish with a light dusting of ground cinnamon.</li></ol>",
+   "notes_html": "<ul><li>Syrup-to-milk ratios, for 240 g of milk: mild, 35 g syrup; balanced, 45 g syrup (recommended); strong and sweet, 55-60 g syrup.</li><li>Variations: Dirty chai: add a shot of espresso. Iced chai: combine syrup and cold milk over ice. Extra spicy: double the ginger and cardamom. Less sweet: reduce brown sugar to 1/3 cup when preparing the syrup. Evening chai: substitute decaffeinated chai tea bags.</li><li>Recommended tea bags: Tazo Organic Chai; Twinings Ultra Spice Chai.</li><li>Dark brown sugar provides a richer, deeper molasses flavor that complements the chai spices.</li><li>Additional whole spices are optional but recommended for greater depth and complexity.</li><li>Expected syrup yield is approximately 280-300 g, depending on evaporation and tea bag absorption.</li><li>Shake the refrigerated syrup before each use. Storage: refrigerate for up to 1 week.</li><li>Prep time: 15 minutes, as stated (the simmer and steep alone take about 15 to 20 minutes, plus cooling).</li><li>Card layout: the latte ingredients were per latte in the original; here the milk is totaled for 5 lattes (the low end of the stated 5 to 7) so the shopping list scales, and the 45 g syrup per latte is in the steps. Wording otherwise as sent.</li></ul>",
    "sections": []
   },
   {
