@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "744948b6d951",
+ "version": "13b67d56764b",
  "cases": [
   {
    "name": "asian-salmon at 1",
@@ -431,6 +431,74 @@
     "- Smear of sambal oelek, optional (Banh Mi with Viet Fries)",
     "- Salt and pepper, to taste (Banh Mi with Viet Fries)"
    ]
+  },
+  {
+   "name": "barrel-bark at 1",
+   "items": [
+    {
+     "id": "barrel-bark",
+     "servings": 1
+    }
+   ],
+   "scaled": [
+    "- 3 dash cocoa bitters (Barrel Bark)",
+    "- 1 1/2 Tbsp dry curaçao (Barrel Bark)",
+    "- 4 Tbsp infused Michter's rye (Barrel Bark)",
+    "- 1 Tbsp Licor 43 (Barrel Bark)",
+    "- 1 orange peel twist (Barrel Bark)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "barrel-bark at 2",
+   "items": [
+    {
+     "id": "barrel-bark",
+     "servings": 2
+    }
+   ],
+   "scaled": [
+    "- 6 dash cocoa bitters (Barrel Bark)",
+    "- 3 Tbsp dry curaçao (Barrel Bark)",
+    "- 8 Tbsp infused Michter's rye (Barrel Bark)",
+    "- 2 Tbsp Licor 43 (Barrel Bark)",
+    "- 2 orange peel twist (Barrel Bark)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "barrel-bark at 3",
+   "items": [
+    {
+     "id": "barrel-bark",
+     "servings": 3
+    }
+   ],
+   "scaled": [
+    "- 9 dash cocoa bitters (Barrel Bark)",
+    "- 4 1/2 Tbsp dry curaçao (Barrel Bark)",
+    "- 12 Tbsp infused Michter's rye (Barrel Bark)",
+    "- 3 Tbsp Licor 43 (Barrel Bark)",
+    "- 3 orange peel twist (Barrel Bark)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "barrel-bark at 7",
+   "items": [
+    {
+     "id": "barrel-bark",
+     "servings": 7
+    }
+   ],
+   "scaled": [
+    "- 21 dash cocoa bitters (Barrel Bark)",
+    "- 10 1/2 Tbsp dry curaçao (Barrel Bark)",
+    "- 28 Tbsp infused Michter's rye (Barrel Bark)",
+    "- 7 Tbsp Licor 43 (Barrel Bark)",
+    "- 7 orange peel twist (Barrel Bark)"
+   ],
+   "unscaled": []
   },
   {
    "name": "brown-sugar-vanilla-chai-latte at 1",
@@ -5978,14 +6046,14 @@
    ]
   },
   {
-   "name": "banh-mi-with-viet-fries at 3 + brown-sugar-vanilla-chai-latte at 5",
+   "name": "banh-mi-with-viet-fries at 3 + barrel-bark at 5",
    "items": [
     {
      "id": "banh-mi-with-viet-fries",
      "servings": 3
     },
     {
-     "id": "brown-sugar-vanilla-chai-latte",
+     "id": "barrel-bark",
      "servings": 5
     }
    ],
@@ -5994,36 +6062,33 @@
     "- 3/4 tsp black pepper (Banh Mi with Viet Fries)",
     "- 6 lb boneless pork loin (Banh Mi with Viet Fries)",
     "- 12 1/2 cup canola oil (Banh Mi with Viet Fries)",
-    "- 3 cardamom pods (Brown Sugar Vanilla Chai Latte)",
-    "- 8 chai black tea bags (Brown Sugar Vanilla Chai Latte)",
     "- 1 1/2 tsp Chinese five-spice powder (Banh Mi with Viet Fries)",
     "- 9 sprig cilantro (Banh Mi with Viet Fries)",
     "- 6 Tbsp cilantro leaves (Banh Mi with Viet Fries)",
-    "- 1 cinnamon stick (optional) (Brown Sugar Vanilla Chai Latte)",
+    "- 15 dash cocoa bitters (Barrel Bark)",
     "- 3 lb crinkle cut frozen French fries (Banh Mi with Viet Fries)",
     "- 12 cucumber slices (Banh Mi with Viet Fries)",
     "- 3 lb daikon (Banh Mi with Viet Fries)",
+    "- 7 1/2 Tbsp dry curaçao (Barrel Bark)",
     "- 6 tsp fish sauce (Banh Mi with Viet Fries)",
     "- 39 clove garlic (Banh Mi with Viet Fries)",
     "- 2 green onion (Banh Mi with Viet Fries)",
     "- 9 Tbsp hoisin sauce (Banh Mi with Viet Fries)",
     "- 6 Tbsp honey (Banh Mi with Viet Fries)",
+    "- 20 Tbsp infused Michter's rye (Barrel Bark)",
     "- 12 slice jalapeno (Banh Mi with Viet Fries)",
     "- 3 large carrot (Banh Mi with Viet Fries)",
     "- 3 stalk lemongrass (Banh Mi with Viet Fries)",
+    "- 5 Tbsp Licor 43 (Barrel Bark)",
     "- 6 Tbsp lime juice (Banh Mi with Viet Fries)",
     "- 6 tsp mild red chili and garlic (Banh Mi with Viet Fries)",
-    "- 1/2 cup packed dark brown sugar (Brown Sugar Vanilla Chai Latte)",
-    "- 1 tsp pure vanilla extract (Brown Sugar Vanilla Chai Latte)",
+    "- 5 orange peel twist (Barrel Bark)",
     "- 6 tsp sesame oil (Banh Mi with Viet Fries)",
     "- 3 small baguette or Mexican bolillo (Banh Mi with Viet Fries)",
     "- 9 Tbsp soy sauce (Banh Mi with Viet Fries)",
     "- 6 Tbsp sugar (Banh Mi with Viet Fries)",
     "- 6 thin slices liver pate or cooked pork sausage (Banh Mi with Viet Fries)",
-    "- 3 thin slices of fresh ginger (optional) (Brown Sugar Vanilla Chai Latte)",
-    "- 3/4 cup unsalted butter (Banh Mi with Viet Fries)",
-    "- 1 cup water (Brown Sugar Vanilla Chai Latte)",
-    "- 1200 g whole milk (Brown Sugar Vanilla Chai Latte)"
+    "- 3/4 cup unsalted butter (Banh Mi with Viet Fries)"
    ],
    "unscaled": [
     "- Mayonnaise (Banh Mi with Viet Fries)",
@@ -6031,7 +6096,37 @@
     "- Daikon and carrot pickle (below) (Banh Mi with Viet Fries)",
     "- Salt and black pepper, to taste (Banh Mi with Viet Fries)",
     "- Smear of sambal oelek, optional (Banh Mi with Viet Fries)",
-    "- Salt and pepper, to taste (Banh Mi with Viet Fries)",
+    "- Salt and pepper, to taste (Banh Mi with Viet Fries)"
+   ]
+  },
+  {
+   "name": "barrel-bark at 3 + brown-sugar-vanilla-chai-latte at 5",
+   "items": [
+    {
+     "id": "barrel-bark",
+     "servings": 3
+    },
+    {
+     "id": "brown-sugar-vanilla-chai-latte",
+     "servings": 5
+    }
+   ],
+   "scaled": [
+    "- 3 cardamom pods (Brown Sugar Vanilla Chai Latte)",
+    "- 8 chai black tea bags (Brown Sugar Vanilla Chai Latte)",
+    "- 1 cinnamon stick (optional) (Brown Sugar Vanilla Chai Latte)",
+    "- 9 dash cocoa bitters (Barrel Bark)",
+    "- 4 1/2 Tbsp dry curaçao (Barrel Bark)",
+    "- 12 Tbsp infused Michter's rye (Barrel Bark)",
+    "- 3 Tbsp Licor 43 (Barrel Bark)",
+    "- 3 orange peel twist (Barrel Bark)",
+    "- 1/2 cup packed dark brown sugar (Brown Sugar Vanilla Chai Latte)",
+    "- 1 tsp pure vanilla extract (Brown Sugar Vanilla Chai Latte)",
+    "- 3 thin slices of fresh ginger (optional) (Brown Sugar Vanilla Chai Latte)",
+    "- 1 cup water (Brown Sugar Vanilla Chai Latte)",
+    "- 1200 g whole milk (Brown Sugar Vanilla Chai Latte)"
+   ],
+   "unscaled": [
     "- Small pinch of sea salt (Brown Sugar Vanilla Chai Latte)",
     "- Ground cinnamon for garnish (Brown Sugar Vanilla Chai Latte)"
    ]
@@ -7822,6 +7917,10 @@
      "servings": 3
     },
     {
+     "id": "barrel-bark",
+     "servings": 3
+    },
+    {
      "id": "brown-sugar-vanilla-chai-latte",
      "servings": 3
     },
@@ -8078,6 +8177,7 @@
     "- 3/8 tsp cinnamon (Granola)",
     "- 5 g cinnamon (Sourdough Discard Waffles)",
     "- 1 cinnamon stick (optional) (Brown Sugar Vanilla Chai Latte, Pho Bo)",
+    "- 9 dash cocoa bitters (Barrel Bark)",
     "- 45 g coconut flakes (Sourdough Discard Waffles)",
     "- 3 (6 oz) cod fillets (or other white-fleshed fish) (Nicoise Pacific Cod with Crispy Purple Potatoes)",
     "- 1 1/2 cup cooked pumpkin (Pumpkin Soup)",
@@ -8101,6 +8201,7 @@
     "- 1 oz dried shrimp (Pho Bo)",
     "- 1/4 cup dried sweet cherries (Granola with Quinoa and Cherries)",
     "- 3/8 tsp dried thyme (Spicy Ribeye Steaks)",
+    "- 4 1/2 Tbsp dry curaçao (Barrel Bark)",
     "- 1 (750 ml) bottle dry red wine (Sangria)",
     "- 4 1/2 Tbsp dry white or red wine (Rustic Heirloom Polenta with Eggplant Sauce)",
     "- 1 1/4 cup dry white wine (Perfect Turkey, Shrimp Fra Diavolo)",
@@ -8179,6 +8280,7 @@
     "- 1/4 cup hot red pepper sauce (Asian Salmon)",
     "- 8 oz Hunt's Diced Tomatoes (Grandma's Chili)",
     "- 8 oz Hunt's Traditional Sauce (Grandma's Chili)",
+    "- 12 Tbsp infused Michter's rye (Barrel Bark)",
     "- 1/2 Tbsp instant yeast (Easy Artisan Bread)",
     "- 1 1/4 lb Italian sausages (pork or chicken) (Sausages with Peaches and Pickled Chiles)",
     "- 12 slice jalapeno (Banh Mi with Viet Fries)",
@@ -8206,6 +8308,7 @@
     "- 1/2 cup lemon juice (Farro Salad with Roasted Mushrooms and Parmesan, Salmon and Quinoa, Sangria)",
     "- 3 stalk lemongrass (Banh Mi with Viet Fries)",
     "- 1 lemons (Sangria)",
+    "- 3 Tbsp Licor 43 (Barrel Bark)",
     "- 1 1/8 tsp light brown sugar (Spicy Ribeye Steaks)",
     "- 3 oz light mayonnaise (or homemade mayo) (Salmon and Quinoa)",
     "- 1 Tbsp light sesame oil (Stir Fry Baby Bok Choy)",
@@ -8238,6 +8341,7 @@
     "- 1/4 cup olive or canola oil (or coconut oil) (Granola)",
     "- 1 tsp orange blossom water (also called orange flower water or just orange water) (Tangerines in Ginger Syrup)",
     "- 1/4 cup orange juice (Sangria)",
+    "- 3 orange peel twist (Barrel Bark)",
     "- 1 oranges (Sangria)",
     "- 1/2 cup organic rolled oats (Savory Granola)",
     "- 1/4 cup orzo (Grandma's Chili)",
@@ -8459,6 +8563,10 @@
     },
     {
      "id": "banh-mi-with-viet-fries",
+     "servings": 1
+    },
+    {
+     "id": "barrel-bark",
      "servings": 1
     },
     {
@@ -8718,6 +8826,7 @@
     "- 2 tsp cinnamon (Granola)",
     "- 3 g cinnamon (Sourdough Discard Waffles)",
     "- 2 cinnamon stick (optional) (Brown Sugar Vanilla Chai Latte, Pho Bo)",
+    "- 3 dash cocoa bitters (Barrel Bark)",
     "- 30 g coconut flakes (Sourdough Discard Waffles)",
     "- 2 (6 oz) cod fillets (or other white-fleshed fish) (Nicoise Pacific Cod with Crispy Purple Potatoes)",
     "- 4 cup cooked pumpkin (Pumpkin Soup)",
@@ -8741,6 +8850,7 @@
     "- 1 oz dried shrimp (Pho Bo)",
     "- 1/2 cup dried sweet cherries (Granola with Quinoa and Cherries)",
     "- 1 tsp dried thyme (Spicy Ribeye Steaks)",
+    "- 1 1/2 Tbsp dry curaçao (Barrel Bark)",
     "- 4 (750 ml) bottle dry red wine (Sangria)",
     "- 3 Tbsp dry white or red wine (Rustic Heirloom Polenta with Eggplant Sauce)",
     "- 2 cup dry white wine (Perfect Turkey, Shrimp Fra Diavolo)",
@@ -8819,6 +8929,7 @@
     "- 1/2 cup hot red pepper sauce (Asian Salmon)",
     "- 29 oz Hunt's Diced Tomatoes (Grandma's Chili)",
     "- 29 oz Hunt's Traditional Sauce (Grandma's Chili)",
+    "- 4 Tbsp infused Michter's rye (Barrel Bark)",
     "- 1 Tbsp instant yeast (Easy Artisan Bread)",
     "- 3/4 lb Italian sausages (pork or chicken) (Sausages with Peaches and Pickled Chiles)",
     "- 4 slice jalapeno (Banh Mi with Viet Fries)",
@@ -8846,6 +8957,7 @@
     "- 1 1/4 cup lemon juice (Farro Salad with Roasted Mushrooms and Parmesan, Salmon and Quinoa, Sangria)",
     "- 1 stalk lemongrass (Banh Mi with Viet Fries)",
     "- 4 lemons (Sangria)",
+    "- 1 Tbsp Licor 43 (Barrel Bark)",
     "- 3 tsp light brown sugar (Spicy Ribeye Steaks)",
     "- 3 oz light mayonnaise (or homemade mayo) (Salmon and Quinoa)",
     "- 2 Tbsp light sesame oil (Stir Fry Baby Bok Choy)",
@@ -8878,6 +8990,7 @@
     "- 1/4 cup olive or canola oil (or coconut oil) (Granola)",
     "- 2 tsp orange blossom water (also called orange flower water or just orange water) (Tangerines in Ginger Syrup)",
     "- 1 1/2 cup orange juice (Sangria)",
+    "- 1 orange peel twist (Barrel Bark)",
     "- 4 oranges (Sangria)",
     "- 1 1/2 cup organic rolled oats (Savory Granola)",
     "- 1 cup orzo (Grandma's Chili)",

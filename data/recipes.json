@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "744948b6d951",
+ "version": "13b67d56764b",
  "updated": "2026-12-11",
- "count": 50,
+ "count": 51,
  "categories": [
   "Seafood",
   "Poultry",
@@ -980,6 +980,126 @@
    "steps_html": "<p><strong>Barbecued pork (make ahead):</strong></p><ol><li>Cut the pork loin lengthwise into 4 long pieces, about 6 x 2 inches. Mix the marinade in a zip-top bag, add the pork, and marinate 30 minutes to 6 hours.</li><li>Grill or broil, basting with the marinade, until glazed and lightly charred and about 145 F inside.</li><li>Rest 10 minutes, then slice thinly across the grain.</li></ol><p><strong>Daikon and carrot pickle:</strong></p><ol start=\"4\"><li>Stir the lime juice and sugar in a bowl until the sugar dissolves. Add the fish sauce and chili-garlic, then the carrot and daikon, and mix well.</li><li>Let sit about an hour for the best flavor. Leftovers keep in a glass jar in the fridge up to a month.</li></ol><p><strong>Viet fries:</strong></p><ol start=\"6\"><li>Heat the oil in a wok to about 350 F and fry the fries in batches until golden. Drain on paper towels.</li><li>Pour the oil out of the wok and save it for another use. Turn the heat to low, add the butter and garlic, and stir-fry until the garlic is golden, without burning it.</li><li>Toss the fries back in with the garlic, add the cilantro, salt, and pepper, toss to coat, and drain on fresh paper towels.</li></ol><p><strong>Sandwich:</strong></p><ol start=\"9\"><li>Split the baguette lengthwise without cutting all the way through. Warm it in the oven or char it on a grill.</li><li>Spread mayonnaise on both cut sides and sprinkle with a little soy sauce. Layer everything else on the bottom half, cut the sandwich in half, and serve with the fries.</li></ol>",
    "notes_html": "<ul><li>Batch sizes: the sandwich makes 1, but the barbecued pork (2 lb loin), the pickle (about 3 cups), and the fries (1 lb) are sized for more than one sandwich. Scale the sandwich section by sandwiches; the others are batches.</li><li>The same barbecued pork goes into the Vietnamese Summer Rolls card; the handout's note to the instructor says to make it ahead of class.</li><li>\"Maggie Seasoning\" on the handout is almost certainly Maggi brand seasoning sauce.</li><li>The handout spells it both \"banh mi\" and \"bahn mi\"; teaspoon is \"t.\" and tablespoon \"T.\" there, tsp and Tbsp here.</li><li>The rest of the class menu has its own cards: Vietnamese Summer Rolls, Pho Bo, Shrimp in Tamarind Sauce, and Tangerines in Ginger Syrup.</li></ul>",
    "sections": []
+  },
+  {
+   "id": "barrel-bark",
+   "title": "Barrel Bark",
+   "category": "Drinks",
+   "tags": [
+    "drink",
+    "cocktail",
+    "rye",
+    "whiskey",
+    "orange",
+    "clove",
+    "cinnamon",
+    "make-ahead"
+   ],
+   "serves": 1,
+   "serves_basis": "stated",
+   "yield": "",
+   "time": "5 min plus 24 hr rye infusion",
+   "source": "The bartender at Blackberry Mountain (Ryan and Cristin's 10th anniversary trip)",
+   "source_url": "",
+   "status": "partial",
+   "description": "A spiced, spirit-forward rye cocktail with orange, vanilla and cocoa notes, made with rye infused a day ahead with cloves, orange peel and cinnamon bark.",
+   "ingredients": [
+    {
+     "text": "4 Tbsp infused Michter's rye (2 fl oz; see Infused Rye below)",
+     "qty": [
+      4,
+      1
+     ],
+     "unit": "Tbsp",
+     "unit_text": "Tbsp",
+     "item": "infused Michter's rye (2 fl oz; see Infused Rye below)",
+     "item_scaled": "infused Michter's rye",
+     "size": "",
+     "key": "infused michter's rye",
+     "family": "vol",
+     "shop_item": "infused Michter's rye"
+    },
+    {
+     "text": "1 1/2 Tbsp dry curaçao (3/4 fl oz)",
+     "qty": [
+      3,
+      2
+     ],
+     "unit": "Tbsp",
+     "unit_text": "Tbsp",
+     "item": "dry curaçao (3/4 fl oz)",
+     "item_scaled": "dry curaçao",
+     "size": "",
+     "key": "dry curaçao",
+     "family": "vol",
+     "shop_item": "dry curaçao"
+    },
+    {
+     "text": "1 Tbsp Licor 43 (1/2 fl oz)",
+     "qty": [
+      1,
+      1
+     ],
+     "unit": "Tbsp",
+     "unit_text": "Tbsp",
+     "item": "Licor 43 (1/2 fl oz)",
+     "item_scaled": "Licor 43",
+     "size": "",
+     "key": "licor 43",
+     "family": "vol",
+     "shop_item": "Licor 43"
+    },
+    {
+     "text": "3 dashes cocoa bitters",
+     "qty": [
+      3,
+      1
+     ],
+     "unit": "dash",
+     "unit_text": "dashes",
+     "item": "cocoa bitters",
+     "item_scaled": "cocoa bitters",
+     "size": "",
+     "key": "cocoa bitters",
+     "family": "dash",
+     "shop_item": "cocoa bitters"
+    },
+    {
+     "text": "1 orange peel twist, for garnish",
+     "qty": [
+      1,
+      1
+     ],
+     "unit": null,
+     "unit_text": "",
+     "item": "orange peel twist, for garnish",
+     "item_scaled": "orange peel twist, for garnish",
+     "size": "",
+     "key": "orange peel twist",
+     "family": null,
+     "shop_item": "orange peel twist"
+    }
+   ],
+   "steps_html": "<ol><li>Make the infused rye at least a day ahead (Infused Rye, below).</li><li>Add rye, curaçao, Licor 43 and bitters to a mixing glass with ice.</li><li>Stir until chilled and diluted.</li><li>Strain into a chilled Nick &amp; Nora glass.</li><li>Express the orange peel over the drink and garnish.</li></ol>",
+   "notes_html": "<ul><li>The bartender's spec is in fluid ounces: 2 oz infused rye, 3/4 oz dry curaçao, 1/2 oz Licor 43, 3 dashes cocoa bitters. The card lists the liquids in tablespoons (2 Tbsp = 1 fl oz) so they scale exactly for more drinks; the ounces are in parentheses.</li><li>Missing piece: the bartender never confirmed how much rye the infusion starts with. A 750 mL bottle is an assumption, not the bartender's instruction. Confirm it before scaling the spices to a different amount of rye.</li><li>Expected profile: amber, warming rye and baking spice, orange, vanilla sweetness, and a light cocoa bitterness.</li><li>Batch weights are estimates. The recipe is by volume, and the grams in the batch sections come from assumed densities (infused rye 0.94, dry curaçao 0.99, Licor 43 1.06, cocoa bitters 0.93 g/mL), not measured ones. Weighing 100 mL of each actual bottle gives real numbers.</li><li>Bitters dash size varies a lot from bottle to bottle. The 3 dashes per drink take precedence over any gram target. To learn your dash, weigh 20 to 30 dashes and divide.</li><li>Batching: the batch is an undiluted concentrate (all four liquids, bitters included, no water); the ice does the diluting at serving. A ready-to-pour batch with water added was considered and passed on. With no juice or dairy it batches well: strain out every bit of the infusion solids first, keep it sealed in clean glass, cool and dark or in the fridge, and use within a few months for best flavor (a quality target, not a tested shelf life). Never store a garnish in the bottle.</li><li>Stirring gives a clear, silky drink. Shaking works too but adds air and changes the texture.</li></ul>",
+   "sections": [
+    {
+     "title": "Infused Rye",
+     "html": "<p>Made a bottle at a time, at least a day ahead; these amounts do not change with the number of drinks.</p><ul><li>1 bottle Michter's US*1 Rye (750 mL assumed; see Notes)</li><li>40 whole cloves</li><li>20 strips fresh orange peel (from 2 to 3 oranges)</li><li>2 pinches cinnamon bark (a cinnamon stick broken into small pieces, not ground)</li></ul><p><strong>Prep:</strong></p><ul><li>Orange peel: wash and dry the oranges. With a vegetable peeler, take 20 strips about 2 to 3 inches long and 1/2 to 3/4 inch wide, with as little white pith as possible. The bartender gave no size or weight; a first guess is 10 to 15 g for all 20, so weigh them and write it down.</li><li>Cinnamon: whole cinnamon sticks are dried cinnamon bark. Break one into small pieces and measure two pinches (roughly 1 to 2 g, a guess, not a tested conversion). Cassia works well for a robust spice profile; the bartender's variety is unknown.</li><li>Cloves: whole, not ground. Count 40, and weigh them if you want to repeat a batch exactly.</li></ul><p><strong>Method:</strong></p><ol><li>Combine the rye, cloves, orange peel and broken cinnamon bark in a clean, sealable glass container.</li><li>Seal and infuse for 24 hours at room temperature, away from direct sun. Taste now and then if you can, especially toward the end, since the cloves can take over.</li><li>Strain out all the solids through a fine-mesh strainer, then through a coffee filter if fine bits remain.</li><li>Bottle and label with the date, the starting rye volume, the spice weights, and how much infused rye came back.</li></ol>"
+    },
+    {
+     "title": "Batch: 750 mL Bottle",
+     "html": "<p>Fills one 750 mL bottle with undiluted concentrate: about 7 1/2 drinks (7 full drinks and a short one, or 8 slightly smaller ones). Don't force an overfill; bottles and headspace vary.</p><ul><li>449 mL infused rye (about 422 g)</li><li>168 mL dry curaçao (about 166 g)</li><li>112 mL Licor 43 (about 119 g)</li><li>21 mL cocoa bitters, about 23 dashes (about 19.5 g)</li><li>Total: 750 mL, about 726.5 g</li></ul>"
+    },
+    {
+     "title": "Batch: 672 g of Infused Rye",
+     "html": "<p>Uses all 672 g of strained infused rye from one infusion and makes about 12 drinks, about 1,156 g or 1.2 L. That is more than one 750 mL bottle: use two bottles, or one clean container of at least 1.2 L with some headspace.</p><ol><li>Put a clean mixing vessel on the scale and tare it.</li><li>Add 672 g strained infused rye (about 715 mL).</li><li>Tare, then add 265 g dry curaçao (about 268 mL).</li><li>Tare, then add 189 g Licor 43 (about 179 mL).</li><li>Add about 36 dashes of cocoa bitters from your bottle. At 0.9 mL a dash that is about 30 g (32 to 33 mL); if your dash runs different, go by the dash count, not the 30 g.</li><li>Mix well, taste a small sample over ice, and bottle. Label with the recipe, the date, and any changes.</li></ol>"
+    },
+    {
+     "title": "Serving From a Batch",
+     "html": "<ul><li>One drink is about 99 mL (about 96 g) of the batch.</li><li>Stir with ice and strain into a chilled Nick &amp; Nora glass, or pour over one large cube in a rocks glass. Shaking with ice works too.</li><li>Garnish with a fresh orange twist. No extra water; the ice does the diluting.</li></ul>"
+    }
+   ]
   },
   {
    "id": "brown-sugar-vanilla-chai-latte",
