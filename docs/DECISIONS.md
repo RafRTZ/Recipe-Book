@@ -351,4 +351,12 @@ the same. The owner changed that on this date. What follows wins over the brief.
   been checked by the tests here, against made-up data.
 - Whether an open picture can be pinched to zoom.
 - The card syntax and the photo steps are the workspace's and are written in its Recipes `CLAUDE.md`.
+- **The service worker on the real site.** After the third push (`84ee1c0`) all 30 files under `next/`
+  and `data/` on the site matched the commit, the picture was served as `image/webp`, and the root was
+  still the placeholder. Opened from the site in the desktop app's built-in browser, Barrel Bark showed
+  its picture and the page saved it. But that browser would not register a service worker for the site
+  at all ("An unknown error occurred when fetching the script"), and it failed the same way on the
+  Kalita Wave site, which this work did not touch. So pictures with no signal on the real site rest on
+  the check against the local server, where the same service worker file registered and worked, and on
+  the tests. Check P6 on the phones settles it.
 
