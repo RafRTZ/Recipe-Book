@@ -1,10 +1,11 @@
 // Starts the app: loads the recipe file, keeps the saved list, and switches between the three screens.
 // Screens are in ui/. Rules and arithmetic are in engine/. Anything that touches the phone is in platform/.
 
-import { checkSchema, chooseData, indexRecipes } from './engine/data.js';
+import { artPaths, checkSchema, chooseData, indexRecipes } from './engine/data.js';
 import { dropMissing, normalizeList } from './engine/list.js';
 import { buildIndex } from './engine/search.js';
-import { APP_VERSION, CHANNELS, currentChannel, recipeFileUrl } from './platform/channel.js';
+import { createArt } from './platform/art.js';
+import { APP_VERSION, CHANNELS, currentChannel, dataFolderUrl, recipeFileUrl } from './platform/channel.js';
 import { registerOffline } from './platform/offline.js';
 import { createRecipeFile } from './platform/recipefile.js';
 import { createStore } from './platform/storage.js';
@@ -29,6 +30,7 @@ const app = {
   channel,
   version: APP_VERSION,
   wakeLock: createWakeLock(),
+  art: createArt({ baseUrl: dataFolderUrl(channel, globalThis.location.href), channel }),
   data: null,
   byId: new Map(),
   index: new Map(),
@@ -145,6 +147,14 @@ function drawNotices() {
 
 // ---- the recipe file ----
 
+/**
+ * Keep the book's pictures on the phone, for the recipes on screen and for a newer file that is waiting
+ * behind "New recipes". It runs behind the screen and nothing waits for it.
+ */
+function keepPictures() {
+  app.art.sync([...new Set([...artPaths(app.data), ...artPaths(state.newData)])]);
+}
+
 function useData(data) {
   app.data = data;
   app.byId = indexRecipes(data);
@@ -155,6 +165,7 @@ function useData(data) {
   app.setList(result.list);
   drawNotices();
   draw();
+  keepPictures();
 }
 
 /** Shown only when there is no recipe file to open at all. */
@@ -187,6 +198,7 @@ async function checkForNews() {
     useData(fetched);
   } else if (choice.update) {
     state.newData = fetched;
+    keepPictures();
   }
   drawNotices();
   if (!app.data) drawNothingToShow();

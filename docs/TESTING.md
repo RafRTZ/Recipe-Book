@@ -8,6 +8,10 @@ clicked through in a desktop browser at phone sizes, in light and in dark. It wa
 Pages was turned on, and the test copy at the link below serves it: every file on the site matches the
 push, and it opens in a desktop browser. Nothing below has been tried on a phone yet.
 
+**Status, 2026-12-11:** version 1.0.0-m1.2 adds pictures (Part 2). It passes its 166 tests on the Mac
+and has been clicked through in a desktop browser at phone sizes, in light and in dark, with the real
+Barrel Bark picture and a stand-in step picture. Nothing in Part 2 has been tried on a phone yet.
+
 ## Where things are
 
 - **Test copy:** https://rafrtz.github.io/Recipe-Book/next/ gets every change first.
@@ -117,9 +121,46 @@ For each check, a "yes" or a "no, and what happened" is enough. Say which phone.
   reads "App updated." with a Refresh button, possibly on the second open. Tap it: the line at the
   bottom of the Book shows the new version, and your list is still there.
 
+## Part 2: pictures, version 1.0.0-m1.2
+
+A recipe can now have one picture at the top and pictures for its steps. Barrel Bark (under Drinks) is
+the first with a picture at the top. No recipe has a step picture yet.
+
+Before you start, get the new version: open the app with a connection. A line at the top reads
+"App updated." with a Refresh button, possibly on the second open. Tap it. The small line at the bottom
+of the Book should then begin "Recipes 1.0.0-m1.2, test copy."
+
+### The picture at the top
+
+- **P1.** Open Barrel Bark. A watercolor of the drink shows under the title. It is whole, not cut off,
+  and about a third of the screen tall.
+- **P2.** Tap the picture. It opens full screen, with a line under it that describes it and a Close
+  button at the top right. Nothing is hidden under the clock, the camera, or the home bar. Tap Close:
+  you are back on the recipe, at the same place.
+- **P3.** Switch the phone to dark. The picture still looks right, on the recipe and full screen.
+- **P4.** Tap Cook mode. The picture is gone and the steps have the room. Leave cook mode: it is back.
+- **P5.** Open two other recipes, and the Book. They look as they did before: no picture and no gap.
+
+### Pictures with no signal
+
+- **P6.** Open the app once with a connection and leave it on the Book for a few seconds. Swipe it away,
+  turn on airplane mode, open it from the icon, and open Barrel Bark. The picture shows, and it opens
+  full screen.
+
+### Step pictures (do these when the first recipe with a step photo is in the book)
+
+- **P7.** A step with a photo has a line under it that looks like a button, such as
+  "Photo: shaped loaf". Tap it: the photo opens full screen with its description. Close takes you back
+  to the same step.
+- **P8.** In cook mode, tap a photo line. The photo opens, the step is not marked as done by that tap,
+  and after Close cook mode is still on and the screen has stayed awake.
+- **P9.** P7 again in airplane mode.
+- **P10.** With a picture open, pinch to zoom. Say whether it zooms. Nothing was promised here; this is
+  to find out.
+
 ## Not verified yet
 
-Everything in Part 1. The parts a Mac cannot stand in for at all:
+Everything in Part 1 and Part 2. The parts a Mac cannot stand in for at all:
 
 - Home Screen mode: the name the phone suggests, the full-screen layout, and the safe areas at the top
   and bottom.
@@ -130,3 +171,7 @@ Everything in Part 1. The parts a Mac cannot stand in for at all:
 - The share sheet. The desktop browser has none, so the Share button has never been shown or tapped.
 - What Reminders and Messages do with the copied or shared text.
 - How long a phone keeps the saved recipes and the list when the app is not opened for weeks.
+- Pictures from a Home Screen icon: the full-screen picture against the clock, the camera, and the home
+  bar, pictures in airplane mode, and whether the screen stays awake while a picture is open.
+- Step pictures on a phone at all. On the Mac they were tried with a stand-in, because no recipe has
+  one yet.

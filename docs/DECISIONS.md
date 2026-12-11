@@ -291,3 +291,64 @@ the same. The owner changed that on this date. What follows wins over the brief.
 - **There is still no live app.** The root holds the placeholder, and both phones use `/next/`. None of
   this needs the word "promote".
 
+### What was built (version 1.0.0-m1.2)
+
+- **The three pushes.** `0b62a65` is the rule and the checks. `82523b0` is the workspace's: the export
+  learned pictures, and Barrel Bark got its top picture, `data/art/barrel-bark-top-097b6f88.webp`, 800
+  by 1200, 158 KB, from a 3.2 MB drawing. The third is the app.
+- **The top picture** sits under the title as a button. Tapping it opens it full screen.
+- **A step picture link** shows as its own line under the step, the size of a button. Tapping it opens
+  the picture over the recipe. The page address does not change, so the recipe keeps its place, its
+  ticked steps, and cook mode.
+- **The open picture** has a Close button and the picture's description under it. The Escape key closes
+  it too. There is no swiping from one picture to the next.
+- **Kept on the phone.** `next/app/platform/art.js` saves every picture the book uses in a cache named
+  `rb-<channel>-art` and drops the ones the book no longer uses. The service worker answers for
+  `data/art/` from that cache first. The recipe file is still left to the page.
+- **The engine decides what counts as a picture** (`next/app/engine/data.js`): a WebP under `art/` with
+  a size and a description. Anything else is treated as absent, so a damaged entry shows nothing.
+
+### Decisions made that the owner did not specify
+
+1. The top picture is 34 percent of the screen tall. A picture at least 5 to 4 wide fills the width of
+   the page instead. Either way its size is known before it loads, so the page does not jump.
+2. Tapping the top picture opens it full screen. The owner asked for that of step pictures; the same
+   viewer serves both.
+3. The description is shown under an open picture, not only read by VoiceOver.
+4. When "New recipes." is waiting, the pictures of the waiting file are saved before Refresh is tapped.
+5. A picture that cannot load leaves no gap and no broken-picture mark. Opened full screen with no
+   copy on the phone, it says the picture is not on the phone yet.
+6. Every picture is saved ahead of time, not only the ones that have been looked at. With many
+   pictures that is a few megabytes, once.
+7. The local test server got two more in-memory modes, `pictures` and `nopicture`
+   (`scripts/serve.mjs`). Nothing on disk changes.
+
+### Checked on the Mac
+
+- 166 tests pass. In a throwaway copy, 19 mistakes were made on purpose in the data (a stray file, a
+  picture with hidden data, a wrong size, a link to nothing, a `.jpg`, and others) and 24 in the app
+  code, one at a time. Each was caught by at least one test.
+- In a desktop browser at 375 by 812, 375 by 647, and 402 by 790, with the real Barrel Bark picture:
+  it shows under the title, whole, with no sideways scroll, in light and in dark. It opens full screen
+  and closes with Close and with Escape, and the page is where it was.
+- Cook mode hides the top picture and leaving cook mode brings it back.
+- "New recipes." appeared for the new file, and its picture was already saved when Refresh was tapped.
+- With a stand-in step picture (`pictures` mode): the link opens the picture from the steps and from
+  the notes. In cook mode the tap does not tick the step, a step ticked before stays ticked, cook mode
+  is still on after Close, and the Close button is 56 px.
+- With a picture that is not there (`nopicture` mode): no gap, no broken-picture mark, and the rest of
+  the recipe works. The saved copy of the real picture was dropped, as it should be for a picture the
+  book no longer uses, and came back with the real file.
+- With the local server switched off, a reload opened Barrel Bark with its picture, from what the
+  browser had kept.
+- A recipe without a picture, the Book, and the About line ("Recipes 1.0.0-m1.2, test copy. 51
+  recipes, updated 2026-12-11.") look as before. The Book shows no pictures.
+
+### Not verified
+
+- Anything on an iPhone: `docs/TESTING.md`, Part 2.
+- A step picture from a real card. No card has one yet, so the export's step picture links have only
+  been checked by the tests here, against made-up data.
+- Whether an open picture can be pinched to zoom.
+- The card syntax and the photo steps are the workspace's and are written in its Recipes `CLAUDE.md`.
+

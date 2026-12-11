@@ -3,7 +3,8 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { APP_VERSION, channelFromPath, recipeFileUrl } from '../next/app/platform/channel.js';
+import { artCacheName, createArt } from '../next/app/platform/art.js';
+import { APP_VERSION, channelFromPath, dataFolderUrl, recipeFileUrl } from '../next/app/platform/channel.js';
 import { createRecipeFile, dataCacheName } from '../next/app/platform/recipefile.js';
 import { createStore, memoryBackend, storageKey } from '../next/app/platform/storage.js';
 
@@ -24,6 +25,15 @@ test('both copies read the one recipe file at the repo root', () => {
   assert.equal(recipeFileUrl('next', 'https://example.test/Recipe-Book/next/'), file);
   assert.equal(recipeFileUrl('next', 'https://example.test/Recipe-Book/next/#/recipe/granola'), file);
   assert.equal(recipeFileUrl('next', 'https://example.test/Recipe-Book/next/index.html?x=1'), file);
+});
+
+test('both copies read the one data folder at the repo root', () => {
+  const folder = 'https://example.test/Recipe-Book/data/';
+  assert.equal(dataFolderUrl('live', 'https://example.test/Recipe-Book/'), folder);
+  assert.equal(dataFolderUrl('live', 'https://example.test/Recipe-Book/index.html?x=1#/list'), folder);
+  assert.equal(dataFolderUrl('next', 'https://example.test/Recipe-Book/next/'), folder);
+  assert.equal(dataFolderUrl('next', 'https://example.test/Recipe-Book/next/index.html#/recipe/granola'), folder);
+  assert.equal(dataFolderUrl('next', 'http://localhost:8081/next/'), 'http://localhost:8081/data/');
 });
 
 test('the app version looks like a version', () => {
@@ -147,4 +157,102 @@ test('a damaged saved copy reads as null instead of stopping the app', async () 
   (await cacheStorage.open(dataCacheName('next'))).put(URL_, new Response('{broken'));
   const file = createRecipeFile({ url: URL_, channel: 'next', cacheStorage, fetchFn: answer('{}') });
   assert.equal(await file.readSaved(), null);
+});
+
+// ---- the pictures kept on the phone (docs/DECISIONS.md, "Pictures on recipes") ----
+
+const DATA = 'https://example.test/Recipe-Book/data/';
+const GLASS = 'art/barrel-bark-0a1b2c3d.webp';
+const LOAF = 'art/loaf-2-11223344.webp';
+
+/** A stand-in for the browser's caches that can also list and delete, as art.js needs. `initial` is { cache name: [urls] }. */
+function artCaches(initial = {}) {
+  const stores = new Map(Object.entries(initial).map(([name, urls]) => [name, new Map(urls.map((url) => [url, 'saved earlier']))]));
+  return {
+    stores,
+    urls: (name) => [...(stores.get(name) || new Map()).keys()].sort(),
+    async open(name) {
+      if (!stores.has(name)) stores.set(name, new Map());
+      const store = stores.get(name);
+      return {
+        put: async (url, response) => void store.set(url, response.body),
+        match: async (url) => (store.has(url) ? { body: store.get(url) } : undefined),
+        keys: async () => [...store.keys()].map((url) => ({ url })),
+        delete: async (request) => store.delete(request.url),
+      };
+    },
+  };
+}
+
+/** A pretend network. `refuses` lists URLs that answer "not found"; `dead` means no connection at all. */
+function network({ refuses = [], dead = false } = {}) {
+  const calls = [];
+  const fetchFn = async (url) => {
+    calls.push(url);
+    if (dead) throw new TypeError('Load failed');
+    return refuses.includes(url) ? { ok: false, status: 404, body: 'Not found' } : { ok: true, status: 200, body: `picture ${url}` };
+  };
+  return { calls, fetchFn };
+}
+
+test('pictures: an address is the data folder plus the path in the recipe file', () => {
+  const art = createArt({ baseUrl: DATA, channel: 'next', cacheStorage: artCaches(), fetchFn: network().fetchFn });
+  assert.equal(art.urlFor(GLASS), `${DATA}${GLASS}`);
+  assert.equal(artCacheName('next'), 'rb-next-art');
+  assert.equal(artCacheName('live'), 'rb-live-art');
+  assert.notEqual(artCacheName('next'), dataCacheName('next'), 'the recipe file has its own cache');
+});
+
+test('pictures: the ones the phone does not have are saved, in the cache named for the channel', async () => {
+  const cacheStorage = artCaches();
+  const net = network();
+  const art = createArt({ baseUrl: DATA, channel: 'next', cacheStorage, fetchFn: net.fetchFn });
+  assert.deepEqual(await art.sync([GLASS, LOAF]), { saved: 2, removed: 0, failed: 0 });
+  assert.deepEqual(cacheStorage.urls('rb-next-art'), [`${DATA}${GLASS}`, `${DATA}${LOAF}`]);
+  assert.deepEqual([...cacheStorage.stores.keys()], ['rb-next-art']);
+  // A second pass asks the network for nothing.
+  net.calls.length = 0;
+  assert.deepEqual(await art.sync([GLASS, LOAF]), { saved: 0, removed: 0, failed: 0 });
+  assert.deepEqual(net.calls, []);
+});
+
+test('pictures: the ones the book no longer uses are dropped, and no other cache is touched', async () => {
+  const old = `${DATA}art/barrel-bark-99999999.webp`;
+  const cacheStorage = artCaches({
+    'rb-next-art': [old, `${DATA}${LOAF}`],
+    'rb-live-art': [old],
+    [dataCacheName('next')]: [`${DATA}recipes.json`],
+  });
+  const net = network();
+  const art = createArt({ baseUrl: DATA, channel: 'next', cacheStorage, fetchFn: net.fetchFn });
+  assert.deepEqual(await art.sync([GLASS, LOAF]), { saved: 1, removed: 1, failed: 0 });
+  assert.deepEqual(cacheStorage.urls('rb-next-art'), [`${DATA}${GLASS}`, `${DATA}${LOAF}`]);
+  assert.deepEqual(net.calls, [`${DATA}${GLASS}`], 'only the missing picture is fetched');
+  assert.deepEqual(cacheStorage.urls('rb-live-art'), [old], 'the live copy keeps its own pictures');
+  assert.deepEqual(cacheStorage.urls(dataCacheName('next')), [`${DATA}recipes.json`]);
+});
+
+test('pictures: no connection or a missing file saves nothing, breaks nothing, and is tried again next time', async () => {
+  const cacheStorage = artCaches({ 'rb-next-art': [`${DATA}${LOAF}`] });
+  const dead = createArt({ baseUrl: DATA, channel: 'next', cacheStorage, fetchFn: network({ dead: true }).fetchFn });
+  assert.deepEqual(await dead.sync([GLASS, LOAF]), { saved: 0, removed: 0, failed: 1 });
+  assert.deepEqual(cacheStorage.urls('rb-next-art'), [`${DATA}${LOAF}`], 'what was saved stays');
+  const refused = createArt({ baseUrl: DATA, channel: 'next', cacheStorage, fetchFn: network({ refuses: [`${DATA}${GLASS}`] }).fetchFn });
+  assert.deepEqual(await refused.sync([GLASS, LOAF]), { saved: 0, removed: 0, failed: 1 });
+  assert.deepEqual(cacheStorage.urls('rb-next-art'), [`${DATA}${LOAF}`], 'an error page is never kept as a picture');
+  const back = createArt({ baseUrl: DATA, channel: 'next', cacheStorage, fetchFn: network().fetchFn });
+  assert.deepEqual(await back.sync([GLASS, LOAF]), { saved: 1, removed: 0, failed: 0 });
+});
+
+test('pictures: a phone that refuses to keep files does not stop the app', async () => {
+  const none = createArt({ baseUrl: DATA, channel: 'next', cacheStorage: undefined, fetchFn: network().fetchFn });
+  assert.equal(none.canSave, false);
+  assert.deepEqual(await none.sync([GLASS]), { saved: 0, removed: 0, failed: 0 });
+  const broken = {
+    open: async () => {
+      throw new Error('blocked');
+    },
+  };
+  const blocked = createArt({ baseUrl: DATA, channel: 'next', cacheStorage: broken, fetchFn: network().fetchFn });
+  assert.deepEqual(await blocked.sync([GLASS]), { saved: 0, removed: 0, failed: 0 });
 });

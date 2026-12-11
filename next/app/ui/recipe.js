@@ -1,9 +1,15 @@
 // One recipe: the full card, the servings picker, Add to list, and cook mode (brief 6.2).
 
 import { SERVINGS_MAX, SERVINGS_MIN } from '../engine/constants.js';
+import { pictureNumber, recipeImage, recipePictures } from '../engine/data.js';
 import { clampServings, servingsOnList, setServings } from '../engine/list.js';
 import { cookIngredients, isScaled } from '../engine/scale.js';
 import { clear, h, setTrustedHtml, stepButton, webLink } from './dom.js';
+import { openViewer } from './viewer.js';
+
+// A picture this much wider than it is tall fills the width of the page. Any other is a third of the
+// screen tall. Either way its size is known before it loads, so the page does not jump.
+const WIDE_PICTURE = 5 / 4;
 
 const servingsWords = (count) => (count === 1 ? '1 serving' : `${count} servings`);
 
@@ -113,6 +119,26 @@ export function showRecipe(app, id) {
     step.classList.toggle('done');
   });
 
+  // ---- pictures (docs/DECISIONS.md, "Pictures on recipes") ----
+
+  const pictures = recipePictures(recipe);
+  let closeViewer = null;
+
+  function showPicture(picture, returnTo) {
+    if (closeViewer) closeViewer();
+    closeViewer = openViewer({ ...picture, url: app.art.urlFor(picture.src) }, { returnTo });
+  }
+
+  // The picture at the top. Its description is the button's name, so VoiceOver reads it.
+  const image = recipeImage(recipe);
+  let art = null;
+  if (image) {
+    const img = h('img', { src: app.art.urlFor(image.src), alt: image.alt, width: image.width, height: image.height, decoding: 'async' });
+    art = h('button', { type: 'button', class: image.width / image.height >= WIDE_PICTURE ? 'art wide' : 'art', on: { click: () => showPicture(image, art) } }, img);
+    // No signal and never saved: leave no gap and no broken-picture mark.
+    img.addEventListener('error', () => art.remove());
+  }
+
   // ---- the card ----
 
   const facts = [h('div', { text: `Serves ${recipe.serves}${recipe.serves_basis === 'estimated' ? ' (estimated)' : ''}` })];
@@ -129,6 +155,7 @@ export function showRecipe(app, id) {
     h('div', { class: 'recipe-bar' }, h('a', { class: 'back', href: fromList ? '#/list' : '#/', text: fromList ? '‹ List' : '‹ Book' }), cookButton),
     cookStatus,
     h('h1', { text: recipe.title }),
+    art,
     recipe.description ? h('p', { class: 'desc', text: recipe.description }) : null,
     h('div', { class: 'facts' }, facts),
     incomplete ? h('p', { class: 'banner', text: 'Some details are missing. See Notes.' }) : null,
@@ -149,11 +176,23 @@ export function showRecipe(app, id) {
     recipe.sections.map((section) => h('details', { class: 'extra' }, h('summary', { text: section.title }), setTrustedHtml(h('div', { class: 'html' }), section.html))),
   );
 
+  // A step picture link ("#/picture/2") opens the picture over the page. The address does not change,
+  // so the recipe keeps its place, its ticked steps, and cook mode.
+  node.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#/picture/"]');
+    if (!link) return;
+    event.preventDefault();
+    const number = pictureNumber(link.getAttribute('href'));
+    const picture = number === null ? null : pictures[number - 1];
+    if (picture) showPicture(picture, link);
+  });
+
   drawServings();
 
   return {
     node,
     leave() {
+      if (closeViewer) closeViewer();
       setCooking(false);
     },
   };

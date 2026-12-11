@@ -164,7 +164,7 @@ test('touch targets are at least 48 px, and 56 px in cook mode', () => {
   const cookTap = bare.match(/\nbody\.cook\s*\{([^}]*)\}/);
   assert.ok(cookTap, 'a body.cook rule');
   assert.ok(Number.parseInt(cookTap[1].match(/--tap:\s*(\d+)px/)[1], 10) >= 56, '--tap in cook mode');
-  for (const selector of ['.btn', '.link-btn', '.chip', '.step-btn', '.tab', '.search-input', '.row', '.back', '.extra > summary', '.list-recipe-title', '.check']) {
+  for (const selector of ['.btn', '.link-btn', '.chip', '.step-btn', '.tab', '.search-input', '.row', '.back', '.extra > summary', '.list-recipe-title', '.check', '.html a[href^="#/picture/"]']) {
     assert.match(rule(selector), /min-height:\s*var\(--tap\)/, `${selector} must have min-height: var(--tap)`);
   }
   assert.match(rule('.step-btn'), /width:\s*var\(--tap\)/);
@@ -173,4 +173,16 @@ test('touch targets are at least 48 px, and 56 px in cook mode', () => {
   const tickBox = rule('.check > input');
   assert.match(tickBox, /height:\s*26px/);
   absent(cssOutsideTokens.replace(tickBox, ''), /(?<![\w-])height:\s*(?:[1-3]?\d|4[0-7])px/, 'a fixed height under 48 px');
+});
+
+test('pictures: cook mode hides the one at the top, and an open picture covers the whole screen', () => {
+  const hidden = bare.match(/\nbody\.cook #tabs,\n([^{]*)\{\s*display:\s*none;/);
+  assert.ok(hidden && /body\.cook \.art,/.test(hidden[1]), 'body.cook .art is in the rule that hides things in cook mode');
+  const viewer = rule('.viewer');
+  assert.match(viewer, /position:\s*fixed/);
+  assert.match(viewer, /inset:\s*0/);
+  assert.match(viewer, /background:\s*var\(--bg\)/, 'a solid page colour, so the recipe does not show through');
+  // The top picture keeps its shape while it loads: one side is fixed and the other follows.
+  assert.match(rule('.art > img'), /height:\s*34vh/);
+  assert.match(rule('.art.wide > img'), /width:\s*100%/);
 });

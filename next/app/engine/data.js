@@ -55,3 +55,48 @@ export function linkedRecipeIds(html) {
 export function describeData(data) {
   return `${data.count} recipes, updated ${data.updated}`;
 }
+
+// ---- pictures (docs/DECISIONS.md, "Pictures on recipes") ----
+// A recipe may carry `image` (the picture at its top) and `pictures` (step pictures, opened by links
+// such as "#/picture/2" in its HTML). The app shows a picture only when its entry is exactly what the
+// export writes: a WebP under art/, with a size and a description. Anything else is treated as absent.
+
+const PICTURE_SRC = /^art\/[a-z0-9-]+\.webp$/;
+const PICTURE_LINK = /^#\/picture\/([1-9][0-9]{0,3})$/;
+
+/** A picture entry as { src, width, height, alt }, or null when it is not one the app will show. */
+export function asPicture(entry) {
+  if (!entry || typeof entry !== 'object') return null;
+  const { src, width, height, alt } = entry;
+  if (typeof src !== 'string' || !PICTURE_SRC.test(src)) return null;
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) return null;
+  if (typeof alt !== 'string') return null;
+  return { src, width, height, alt };
+}
+
+/** The picture at the top of a recipe, or null. */
+export function recipeImage(recipe) {
+  return asPicture(recipe ? recipe.image : null);
+}
+
+/** A recipe's step pictures, in file order. A damaged entry is null, so the numbers in the links still fit. */
+export function recipePictures(recipe) {
+  return recipe && Array.isArray(recipe.pictures) ? recipe.pictures.map(asPicture) : [];
+}
+
+/** The number in a step picture link ("#/picture/2" gives 2), or null for any other address. */
+export function pictureNumber(href) {
+  const match = PICTURE_LINK.exec(String(href));
+  return match ? Number.parseInt(match[1], 10) : null;
+}
+
+/** Every picture file the book uses, as the recipe file names them, each one once. */
+export function artPaths(data) {
+  const paths = new Set();
+  for (const recipe of (data && data.recipes) || []) {
+    for (const picture of [recipeImage(recipe), ...recipePictures(recipe)]) {
+      if (picture) paths.add(picture.src);
+    }
+  }
+  return [...paths];
+}

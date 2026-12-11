@@ -602,6 +602,110 @@ p {
   content: "\2212";
 }
 
+/* ---- pictures: one at the top of a recipe, links in the steps, and a picture full screen ---- */
+
+.art {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px auto 14px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+
+.art > img {
+  display: block;
+  width: auto;
+  height: 34vh;
+  max-width: 100%;
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+
+.art.wide {
+  width: 100%;
+}
+
+.art.wide > img {
+  width: 100%;
+  height: auto;
+}
+
+.html a[href^="#/picture/"] {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--tap);
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.viewing {
+  overflow: hidden;
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: calc(8px + env(safe-area-inset-top)) calc(var(--pad) + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom))
+    calc(var(--pad) + env(safe-area-inset-left));
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.viewer-bar {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+}
+
+.viewer-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-height: 0;
+}
+
+.viewer-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer-caption {
+  flex: none;
+  max-height: 30%;
+  margin: 0;
+  overflow-y: auto;
+  font-size: 17px;
+  text-align: center;
+}
+
 /* ---- cook mode: larger text, larger targets, fewer things on screen ---- */
 
 body.cook {
@@ -609,6 +713,7 @@ body.cook {
 }
 
 body.cook #tabs,
+body.cook .art,
 body.cook .desc,
 body.cook .facts,
 body.cook .add-box {
@@ -629,6 +734,10 @@ body.cook .scaled-note,
 body.cook .cook-status,
 body.cook .banner {
   font-size: 18px;
+}
+
+body.cook .viewer-caption {
+  font-size: 22px;
 }
 
 body.cook .ingredients > .ing-heading {

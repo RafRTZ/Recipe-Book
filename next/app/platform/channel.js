@@ -4,7 +4,7 @@
 
 // Bump this with every change the owner will test on a phone, together with VERSION in next/sw.js.
 // The About line shows it.
-export const APP_VERSION = '1.0.0-m1.1';
+export const APP_VERSION = '1.0.0-m1.2';
 
 export const CHANNELS = Object.freeze({ NEXT: 'next', LIVE: 'live' });
 
@@ -18,15 +18,19 @@ export function currentChannel() {
 }
 
 /**
- * Where the recipe file is, seen from the page. Both copies read the one data/recipes.json at the repo
- * root: the live copy finds it beside itself, the test copy one folder up.
+ * Where the data/ folder is, seen from the page, with its closing slash. Both copies read the one
+ * folder at the repo root: the live copy finds it beside itself, the test copy one folder up.
  */
-export function recipeFileUrl(channel, pageUrl) {
-  const relative = channel === CHANNELS.NEXT ? '../data/recipes.json' : 'data/recipes.json';
-  const url = new URL(relative, pageUrl);
+export function dataFolderUrl(channel, pageUrl) {
+  const url = new URL(channel === CHANNELS.NEXT ? '../data/' : 'data/', pageUrl);
   url.hash = '';
   url.search = '';
   return url.href;
+}
+
+/** Where the recipe file is, seen from the page. */
+export function recipeFileUrl(channel, pageUrl) {
+  return new URL('recipes.json', dataFolderUrl(channel, pageUrl)).href;
 }
 
 /** True when the app was opened from a Home Screen icon. */

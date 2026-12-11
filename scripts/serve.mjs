@@ -8,6 +8,9 @@
 //   /__test?recipes=changed  the same recipes under a different version
 //   /__test?recipes=fewer    a different version with the first recipe taken out
 //   /__test?recipes=down     no answer for it, as with no connection
+//   /__test?recipes=pictures the first recipe with a top picture also gets that picture as a step
+//                            picture, linked from its first step and from its notes
+//   /__test?recipes=nopicture every top picture points at a file that does not exist
 //   /__test?recipes=normal   back to the real file
 
 import { createServer } from 'node:http';
@@ -27,6 +30,7 @@ const TYPES = {
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.md': 'text/plain; charset=utf-8',
 };
 
@@ -44,7 +48,7 @@ async function resolveFile(urlPath) {
   return info && info.isFile() ? { file } : null;
 }
 
-const RECIPE_MODES = ['normal', 'newer', 'changed', 'fewer', 'down'];
+const RECIPE_MODES = ['normal', 'newer', 'changed', 'fewer', 'down', 'pictures', 'nopicture'];
 let recipeMode = 'normal';
 
 /** The recipe file as the chosen test mode would serve it, or null to serve the real file. */
@@ -52,10 +56,23 @@ async function swappedRecipes() {
   if (recipeMode === 'normal') return null;
   const data = JSON.parse(await readFile(join(root, 'data', 'recipes.json'), 'utf8'));
   if (recipeMode === 'newer') data.schema += 1;
-  if (recipeMode === 'changed' || recipeMode === 'fewer') data.version = `test-${recipeMode}`;
+  if (recipeMode !== 'newer') data.version = `test-${recipeMode}`;
   if (recipeMode === 'fewer') {
     data.recipes = data.recipes.slice(1);
     data.count = data.recipes.length;
+  }
+  if (recipeMode === 'pictures') {
+    const recipe = data.recipes.find((entry) => entry.image);
+    if (recipe) {
+      recipe.pictures = [{ ...recipe.image, alt: `Stand-in step picture. ${recipe.image.alt}` }];
+      recipe.steps_html = recipe.steps_html.replace('</li>', ' <a href="#/picture/1">Photo: a stand-in</a></li>');
+      recipe.notes_html += '<p>A link in the notes: <a href="#/picture/1">Photo: the same stand-in</a></p>';
+    }
+  }
+  if (recipeMode === 'nopicture') {
+    for (const recipe of data.recipes) {
+      if (recipe.image) recipe.image = { ...recipe.image, src: 'art/not-there-00000000.webp' };
+    }
   }
   return JSON.stringify(data);
 }

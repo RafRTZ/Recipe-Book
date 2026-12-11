@@ -6,7 +6,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { SUPPORTED_SCHEMA } from '../next/app/engine/constants.js';
-import { checkSchema, chooseData, describeData, indexRecipes, linkedRecipeIds } from '../next/app/engine/data.js';
+import {
+  artPaths,
+  asPicture,
+  checkSchema,
+  chooseData,
+  describeData,
+  indexRecipes,
+  linkedRecipeIds,
+  pictureNumber,
+  recipeImage,
+  recipePictures,
+} from '../next/app/engine/data.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/recipes.json', import.meta.url), 'utf8'));
 const file = (over = {}) => ({ schema: 1, version: 'aaaaaaaaaaaa', updated: '2026-11-23', count: 0, categories: [], rules: {}, recipes: [], ...over });
@@ -74,6 +85,76 @@ test('linkedRecipeIds finds links to other cards', () => {
 
 test('the About line', () => {
   assert.equal(describeData({ count: 48, updated: '2026-11-23' }), '48 recipes, updated 2026-11-23');
+});
+
+// ---- pictures: what the app accepts (docs/DECISIONS.md, "Pictures on recipes") ----
+
+const picture = (over = {}) => ({ src: 'art/barrel-bark-0a1b2c3d.webp', width: 800, height: 1200, alt: 'A drink in a glass.', ...over });
+
+test('pictures: an entry the export writes is accepted, and only its four fields are kept', () => {
+  assert.deepEqual(asPicture(picture()), picture());
+  assert.deepEqual(asPicture(picture({ extra: 'x', onload: 'y' })), picture());
+  assert.deepEqual(asPicture(picture({ alt: '' })), picture({ alt: '' }), 'an empty description still shows the picture');
+});
+
+test('pictures: a file that is not a WebP under art/ is never shown', () => {
+  const bad = [
+    'art/../recipes.json',
+    'art/../../index.html',
+    '../art/a.webp',
+    '/art/a.webp',
+    'art/sub/a.webp',
+    'art/a.jpg',
+    'art/a.webp?x=1',
+    'art/a.webp#x',
+    'art/A.webp',
+    'art/a b.webp',
+    'art/.webp',
+    'https://example.test/art/a.webp',
+    '//example.test/art/a.webp',
+    'javascript:alert(1)',
+    'data:image/webp;base64,AAAA',
+    '',
+    7,
+    null,
+  ];
+  for (const src of bad) assert.equal(asPicture(picture({ src })), null, String(src));
+});
+
+test('pictures: an entry with a wrong size or no description is treated as absent', () => {
+  for (const over of [{ width: 0 }, { height: -1 }, { width: 800.5 }, { width: '800' }, { height: null }, { alt: 5 }, { alt: null }]) {
+    assert.equal(asPicture(picture(over)), null, JSON.stringify(over));
+  }
+  for (const entry of [null, undefined, 'art/a.webp', 7, [], [picture()]]) assert.equal(asPicture(entry), null);
+});
+
+test('pictures: the top picture and the step pictures of a recipe', () => {
+  assert.equal(recipeImage({}), null);
+  assert.equal(recipeImage(null), null);
+  assert.deepEqual(recipeImage({ image: picture() }), picture());
+  assert.equal(recipeImage({ image: picture({ src: 'art/a.png' }) }), null);
+  assert.deepEqual(recipePictures({}), []);
+  assert.deepEqual(recipePictures({ pictures: 'art/a.webp' }), []);
+  const second = picture({ src: 'art/loaf-2-11223344.webp' });
+  // A damaged entry keeps its place, so "#/picture/3" still opens the third picture.
+  assert.deepEqual(recipePictures({ pictures: [picture(), { src: 'nope' }, second] }), [picture(), null, second]);
+});
+
+test('pictures: a step picture link gives its number, and nothing else does', () => {
+  assert.equal(pictureNumber('#/picture/1'), 1);
+  assert.equal(pictureNumber('#/picture/12'), 12);
+  for (const href of ['#/picture/0', '#/picture/01', '#/picture/', '#/picture/1/2', '#/picture/-1', '#/picture/1.5', '#/picture/12345', '#/picture/x', '#/recipe/granola', 'https://example.test/#/picture/1', '', null, undefined]) {
+    assert.equal(pictureNumber(href), null, String(href));
+  }
+});
+
+test('pictures: every file the book uses is listed once, for keeping on the phone', () => {
+  const second = picture({ src: 'art/loaf-2-11223344.webp' });
+  const book = { recipes: [{ image: picture(), pictures: [second, picture(), { src: 'nope' }] }, { pictures: [second] }, {}] };
+  assert.deepEqual(artPaths(book), [picture().src, second.src]);
+  assert.deepEqual(artPaths({ recipes: [] }), []);
+  assert.deepEqual(artPaths(null), []);
+  assert.deepEqual(artPaths({}), []);
 });
 
 // ---- today's export ----
@@ -263,6 +344,16 @@ test('export: every picture entry has the agreed shape', () => {
       assert.ok(typeof picture.alt === 'string' && picture.alt.trim().length > 0, `${recipe.id}: ${picture.src} needs a description`);
     }
   }
+});
+
+test('export: the app accepts every picture the export wrote, and would keep exactly the files in data/art/', () => {
+  for (const recipe of data.recipes) {
+    if ('image' in recipe) assert.deepEqual(recipeImage(recipe), recipe.image, `${recipe.id}.image`);
+    assert.deepEqual(recipePictures(recipe), stepPictures(recipe), `${recipe.id}.pictures`);
+    for (const number of pictureLinks(recipe)) assert.equal(pictureNumber(`#/picture/${number}`), Number(number), recipe.id);
+  }
+  const onDisk = existsSync(ART) ? readdirSync(ART).filter((name) => name !== '.DS_Store').map((name) => `art/${name}`) : [];
+  assert.deepEqual(artPaths(data).sort(), onDisk.sort());
 });
 
 test('export: every step picture link opens a picture, and every step picture has a link', () => {

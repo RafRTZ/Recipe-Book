@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { artCacheName } from '../next/app/platform/art.js';
 import { dataCacheName } from '../next/app/platform/recipefile.js';
 
 const source = readFileSync(new URL('../next/sw.js', import.meta.url), 'utf8');
@@ -49,8 +50,8 @@ function load(folder, { fails = [] } = {}) {
     fetch: async (request) => {
       const url = typeof request === 'string' ? request : request.url;
       fetched.push({ url, cache: request.cache });
-      if (fails.includes(url)) return { ok: false, status: 404, from: 'network', url };
-      return { ok: true, status: 200, from: 'network', url };
+      const reply = (ok, status) => ({ ok, status, from: 'network', url, clone: () => ({ ok, status, from: 'network', url, copy: true }) });
+      return fails.includes(url) ? reply(false, 404) : reply(true, 200);
     },
   });
   vm.runInContext(source, context);
@@ -162,4 +163,70 @@ test('a waiting version takes over only when the page asks', async () => {
   assert.equal(worker.state.skipped, false);
   worker.listeners.message({ data: { type: 'activate' } });
   assert.equal(worker.state.skipped, true);
+});
+
+// ---- the recipes' pictures (docs/DECISIONS.md, "Pictures on recipes") ----
+
+const GLASS = 'https://example.test/Recipe-Book/data/art/barrel-bark-0a1b2c3d.webp';
+
+test('each copy keeps its pictures in the cache the page fills', () => {
+  assert.equal(vm.runInContext('ART_CACHE', load(NEXT).context), artCacheName('next'));
+  assert.equal(vm.runInContext('ART_CACHE', load(LIVE).context), artCacheName('live'));
+});
+
+test('both copies answer for the pictures in the one data/art/ folder, and for nothing else in data/', () => {
+  for (const folder of [NEXT, LIVE]) {
+    const { context } = load(folder);
+    assert.equal(context.route(GLASS), 'art', folder);
+    assert.equal(context.route(`${GLASS}?x=1`), 'art', folder);
+    assert.equal(context.route(`${LIVE}data/art/`), 'network', 'the folder itself');
+    assert.equal(context.route(`${LIVE}data/art/photo.jpg`), 'network', 'only WebP files');
+    assert.equal(context.route(`${LIVE}data/art/sub/a.webp`), 'network', 'no folders inside');
+    assert.equal(context.route(`${LIVE}data/art/../recipes.json`), 'network', 'the recipe file belongs to the page');
+    assert.equal(context.route(`${LIVE}data/recipes.json`), 'network');
+    assert.equal(context.route(`${LIVE}data/parity.json`), 'network');
+    assert.equal(context.route(`${NEXT}data/art/a.webp`), 'network', 'there is no data folder inside next/');
+    assert.equal(context.route('https://elsewhere.test/Recipe-Book/data/art/barrel-bark-0a1b2c3d.webp'), 'network', 'another site');
+  }
+});
+
+test('a picture is fetched once, kept, and then answered from the phone with no network', async () => {
+  const worker = load(NEXT);
+  await worker.run('install');
+  worker.fetched.length = 0;
+  const first = await worker.request(GLASS);
+  assert.equal(first.from, 'network');
+  assert.deepEqual(worker.fetched.map((entry) => entry.url), [GLASS]);
+  assert.deepEqual([...worker.stores.get(artCacheName('next')).keys()], [GLASS]);
+  worker.fetched.length = 0;
+  const second = await worker.request(`${GLASS}?x=1`);
+  assert.equal(second.copy, true, 'the kept copy');
+  assert.equal(worker.fetched.length, 0);
+  assert.ok(!worker.stores.get(worker.cache).has(GLASS), 'pictures are not mixed in with the app files');
+});
+
+test('a picture the page saved ahead of time is answered from the phone', async () => {
+  const worker = load(LIVE);
+  const cache = await worker.context.caches.open(artCacheName('live'));
+  await cache.put(GLASS, { from: 'the page' });
+  const answer = await worker.request(GLASS);
+  assert.equal(answer.from, 'the page');
+  assert.equal(worker.fetched.length, 0);
+});
+
+test('a picture that is not there is not kept, and anything that is not a GET is left alone', async () => {
+  const worker = load(NEXT, { fails: [GLASS] });
+  const answer = await worker.request(GLASS);
+  assert.equal(answer.status, 404);
+  assert.equal(worker.stores.get(artCacheName('next')).size, 0);
+  assert.equal(worker.request(GLASS, 'POST'), null);
+});
+
+test('activate keeps the saved pictures of both copies', async () => {
+  const worker = load(NEXT);
+  for (const name of [artCacheName('next'), artCacheName('live'), 'rb-next-shell-0.9']) await worker.context.caches.open(name);
+  await worker.run('install');
+  await worker.run('activate');
+  assert.deepEqual([...worker.stores.keys()].sort(), [artCacheName('live'), artCacheName('next'), worker.cache].sort());
+  for (const channel of ['next', 'live']) assert.doesNotMatch(artCacheName(channel), /-shell-/);
 });
