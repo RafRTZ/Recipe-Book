@@ -220,3 +220,74 @@ Anything on an iPhone. The list is in `docs/TESTING.md`.
   and `.claude/launch.json` can all be fetched from the site by anyone with the address. None of it is
   private, and none of it can carry the robots tag (kickoff item 3).
 - **Not verified.** Anything on an iPhone. `docs/TESTING.md` is the list.
+
+## Pictures on recipes, 2026-12-11
+
+The owner asked for a drawing of the Barrel Bark cocktail on its card, and then for pictures of the
+stages of a recipe such as bread. The brief says "No photos or PDFs, ever" (section 2) and rule 5 says
+the same. The owner changed that on this date. What follows wins over the brief.
+
+### What the owner decided
+
+- **A card may have one picture at the top**, when the owner wants one. Barrel Bark is the first.
+- **A card may have any number of step pictures.** Each is opened from a text link in the step, such as
+  "Photo: shaped loaf". Thumbnails in the steps were offered and not chosen.
+- **The owner's own food photos are allowed**, and drawings. Asked "Should your own food photos be
+  allowed?", the owner chose "Allow food photos". A first answer the same day had been drawings only;
+  the stage pictures are what changed it.
+- **Both kinds are built together**, as one app update.
+- Pictures are kept on the phone for use with no signal. The top picture hides in cook mode. The Book
+  list shows no pictures.
+- Pictures are added the way recipes are: the owner gives them to a Recipes session in the workspace.
+  The app has no upload, because nobody edits recipes in the app (brief section 2).
+
+### What is still never allowed
+
+- People, faces, cookbook pages, recipe cards, documents, screens, and anything that shows the house or
+  an address. Brief section 8 stands: photos of the original cards and cookbook pages stay private in
+  the workspace.
+- PDFs, and photo files as they come from a camera. `.gitignore` and the rule 5 test still refuse
+  `.jpg`, `.jpeg`, `.heic`, and `.pdf` anywhere in this repo.
+- The site is public, so every picture on it is public, the same as the recipes.
+
+### How a picture is kept safe
+
+- The Recipes session looks at every picture before adding it and stops to ask when it sees anything
+  from the list above.
+- The export never copies a picture. It saves a new, smaller file with nothing hidden inside, so the
+  place a phone records in a photo is gone. `tests/data.test.js` fails if a picture file carries an EXIF
+  or XMP block.
+- The only picture files in the repo are the app icons and the export's `data/art/<name>-<8 hex>.webp`.
+  `tests/project.test.js` (rule 5) fails on any other, and `tests/data.test.js` fails on a file in
+  `data/art/` that no recipe uses.
+
+### The data format (an addition to brief section 5; schema stays 1)
+
+- A picture is `{ "src": "art/<name>-<8 hex>.webp", "width": 800, "height": 1200, "alt": "..." }`, with
+  exactly those four keys. `src` is relative to `data/`. `alt` is the description: VoiceOver reads it,
+  and the app shows it under the picture when it is open full screen.
+- `image`: the top picture. The key is left out when the card has none.
+- `pictures`: the step pictures, a list. The key is left out when the card has none.
+- A step picture is opened by a link in `steps_html`, `notes_html`, or a section's `html`:
+  `<a href="#/picture/2">Photo: shaped loaf</a>`. The number is the picture's place in `pictures`,
+  counting from 1. Every picture in the list has at least one link.
+- The files: WebP, the longest side 1200 px at most, quality 80, 300 KB at most (the export lowers the
+  quality a step at a time when a busy photo comes out bigger), no metadata, not animated.
+- The 8 hex characters come from the file's content. A changed picture gets a new name, so a phone
+  fetches it, and the export deletes the files no card uses any more.
+- `data/` is still written only by the export (rule 3), `data/art/` included.
+
+### Why it was done this way
+
+- **Schema 1 is kept.** The fields are optional, and the app in use (1.0.0-m1.1) ignores fields it does
+  not know. A schema of 2 would make that app refuse the recipe file until it was updated.
+- **WebP and not JPEG**, so the rule against photo files can stay as strict as it was. A `.jpg` in the
+  repo is still always a mistake.
+- **The link is a number, not a file name**, so the HTML fields never hold a file path and the check
+  for private paths in `tests/data.test.js` stays as it is.
+- **Three pushes.** First this repo's rule and checks, because the old rule 5 test failed on any picture
+  file. Then the workspace export with the Barrel Bark picture, which the app in use ignores. Then the
+  app that shows pictures. Every push passes its own tests.
+- **There is still no live app.** The root holds the placeholder, and both phones use `/next/`. None of
+  this needs the word "promote".
+

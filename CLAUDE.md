@@ -15,12 +15,12 @@ for the owner in the chat itself, numbered, with the exact setting and button na
    `scripts/promote.sh`.
 2. A push that changes the live app needs the owner's word "promote". Other pushes (`next/`, tests, docs,
    data) go out when ready: check the live app files are untouched, push, tell the owner what went out.
-3. `data/` is written only by the export command. Never edit `data/recipes.json` or `data/parity.json` by
-   hand, and never fix a failing test by changing them.
+3. `data/` is written only by the export command, the pictures in `data/art/` included. Never edit or add
+   a file there by hand, and never fix a failing test by changing them.
 4. Never write into the owner's workspace. Read it only by running the export command. If the data
    contract (brief section 5) needs to change, stop and tell the owner: that is a workspace job.
-5. No secrets, no private material; the repo is public. No photos, PDFs, email addresses, or `.env` files.
-   No keys in chat. Commits use this repo's no-reply identity; never change it.
+5. No secrets, no private material; the repo is public. No PDFs, email addresses, or `.env` files. No
+   pictures but the export's `data/art/*.webp` (see DECISIONS). No keys in chat. Keep the commit identity.
 6. Ask before installing anything on the Mac.
 7. No build step, no framework, no runtime CDN. Plain HTML, CSS, and ES modules. Nothing third-party
    without asking; if allowed, vendor it pinned with its version and source URL.

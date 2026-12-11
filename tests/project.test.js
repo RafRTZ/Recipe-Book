@@ -201,11 +201,14 @@ test('promote copies exactly the live app files, and nothing else writes to the 
   assert.doesNotMatch(script, /\bdata\b(?!\/, docs)/, 'promote.sh must not touch data/');
 });
 
-test('rule 5: no photos or PDFs in the repo, and the only pictures are the icons', () => {
+test('rule 5: no photos or PDFs in the repo, and the only pictures are the icons and the export\'s drawings', () => {
+  // Drawings were allowed on 2026-12-11 (docs/DECISIONS.md). They are WebP files that only the export
+  // writes, under data/art/. Photo formats stay refused everywhere, so a camera picture cannot slip in.
   for (const file of filesUnder(ROOT)) {
     const ext = extname(file).toLowerCase();
-    assert.ok(!['.jpg', '.jpeg', '.heic', '.gif', '.webp', '.tiff', '.bmp', '.pdf', '.env'].includes(ext), short(file));
+    assert.ok(!['.jpg', '.jpeg', '.heic', '.gif', '.tiff', '.bmp', '.pdf', '.env'].includes(ext), short(file));
     if (ext === '.png') assert.match(short(file), /^(next\/)?assets\/icon-\d+\.png$/, short(file));
+    if (ext === '.webp') assert.match(short(file), /^data\/art\/[a-z0-9-]+-[0-9a-f]{8}\.webp$/, short(file));
   }
 });
 
