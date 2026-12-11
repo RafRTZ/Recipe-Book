@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "6e109580187c",
+ "version": "f6b40c35e163",
  "cases": [
   {
    "name": "asian-salmon at 1",
@@ -5556,6 +5556,82 @@
    "unscaled": []
   },
   {
+   "name": "viceroys-old-fashioned at 1",
+   "items": [
+    {
+     "id": "viceroys-old-fashioned",
+     "servings": 1
+    }
+   ],
+   "scaled": [
+    "- 3/8 tsp Angostura orange bitters (Viceroy's Old-Fashioned)",
+    "- 29 ml boiling water (Viceroy's Old-Fashioned)",
+    "- 66 ml bourbon (Viceroy's Old-Fashioned)",
+    "- 32 g dark brown sugar (Viceroy's Old-Fashioned)",
+    "- 2 dried bay leaves (Viceroy's Old-Fashioned)",
+    "- 17 ml filtered water (Viceroy's Old-Fashioned)",
+    "- 1 green teabags (Viceroy's Old-Fashioned)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "viceroys-old-fashioned at 3",
+   "items": [
+    {
+     "id": "viceroys-old-fashioned",
+     "servings": 3
+    }
+   ],
+   "scaled": [
+    "- 7/8 tsp Angostura orange bitters (Viceroy's Old-Fashioned)",
+    "- 86 ml boiling water (Viceroy's Old-Fashioned)",
+    "- 198 ml bourbon (Viceroy's Old-Fashioned)",
+    "- 95 g dark brown sugar (Viceroy's Old-Fashioned)",
+    "- 4 dried bay leaves (Viceroy's Old-Fashioned)",
+    "- 50 ml filtered water (Viceroy's Old-Fashioned)",
+    "- 1 green teabags (Viceroy's Old-Fashioned)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "viceroys-old-fashioned at 7",
+   "items": [
+    {
+     "id": "viceroys-old-fashioned",
+     "servings": 7
+    }
+   ],
+   "scaled": [
+    "- 2 tsp Angostura orange bitters (Viceroy's Old-Fashioned)",
+    "- 200 ml boiling water (Viceroy's Old-Fashioned)",
+    "- 460 ml bourbon (Viceroy's Old-Fashioned)",
+    "- 220 g dark brown sugar (Viceroy's Old-Fashioned)",
+    "- 8 dried bay leaves (Viceroy's Old-Fashioned)",
+    "- 115 ml filtered water (Viceroy's Old-Fashioned)",
+    "- 2 green teabags (Viceroy's Old-Fashioned)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "viceroys-old-fashioned at 14",
+   "items": [
+    {
+     "id": "viceroys-old-fashioned",
+     "servings": 14
+    }
+   ],
+   "scaled": [
+    "- 4 tsp Angostura orange bitters (Viceroy's Old-Fashioned)",
+    "- 400 ml boiling water (Viceroy's Old-Fashioned)",
+    "- 920 ml bourbon (Viceroy's Old-Fashioned)",
+    "- 440 g dark brown sugar (Viceroy's Old-Fashioned)",
+    "- 16 dried bay leaves (Viceroy's Old-Fashioned)",
+    "- 230 ml filtered water (Viceroy's Old-Fashioned)",
+    "- 4 green teabags (Viceroy's Old-Fashioned)"
+   ],
+   "unscaled": []
+  },
+  {
    "name": "vietnamese-summer-rolls at 1",
    "items": [
     {
@@ -7778,10 +7854,38 @@
    ]
   },
   {
-   "name": "tangerines-in-ginger-syrup at 3 + vietnamese-summer-rolls at 5",
+   "name": "tangerines-in-ginger-syrup at 3 + viceroys-old-fashioned at 5",
    "items": [
     {
      "id": "tangerines-in-ginger-syrup",
+     "servings": 3
+    },
+    {
+     "id": "viceroys-old-fashioned",
+     "servings": 5
+    }
+   ],
+   "scaled": [
+    "- 1 1/2 tsp Angostura orange bitters (Viceroy's Old-Fashioned)",
+    "- 143 ml boiling water (Viceroy's Old-Fashioned)",
+    "- 329 ml bourbon (Viceroy's Old-Fashioned)",
+    "- 158 g dark brown sugar (Viceroy's Old-Fashioned)",
+    "- 6 dried bay leaves (Viceroy's Old-Fashioned)",
+    "- 83 ml filtered water (Viceroy's Old-Fashioned)",
+    "- 1 tsp ginger juice (grate the ginger on a microplane, then squeeze out the juice) (Tangerines in Ginger Syrup)",
+    "- 2 green teabags (Viceroy's Old-Fashioned)",
+    "- 1 tsp orange blossom water (also called orange flower water or just orange water) (Tangerines in Ginger Syrup)",
+    "- 1 Tbsp pistachio nuts (Tangerines in Ginger Syrup)",
+    "- 1 1/2 Tbsp powdered sugar (Tangerines in Ginger Syrup)",
+    "- 5 small tangerines (Satsumas are good) (Tangerines in Ginger Syrup)"
+   ],
+   "unscaled": []
+  },
+  {
+   "name": "viceroys-old-fashioned at 3 + vietnamese-summer-rolls at 5",
+   "items": [
+    {
+     "id": "viceroys-old-fashioned",
      "servings": 3
     },
     {
@@ -7790,25 +7894,27 @@
     }
    ],
    "scaled": [
+    "- 7/8 tsp Angostura orange bitters (Viceroy's Old-Fashioned)",
+    "- 86 ml boiling water (Viceroy's Old-Fashioned)",
     "- 1/2 cup bottled sweet chili sauce (Mae Ploy brand recommended) (Vietnamese Summer Rolls)",
+    "- 198 ml bourbon (Viceroy's Old-Fashioned)",
     "- 2 carrot (Vietnamese Summer Rolls)",
     "- 1 1/2 Tbsp chopped peanuts (Vietnamese Summer Rolls)",
+    "- 95 g dark brown sugar (Viceroy's Old-Fashioned)",
+    "- 4 dried bay leaves (Viceroy's Old-Fashioned)",
     "- 1 English cucumber (Vietnamese Summer Rolls)",
+    "- 50 ml filtered water (Viceroy's Old-Fashioned)",
     "- 5 Tbsp fish sauce (Vietnamese Summer Rolls)",
     "- 15 fresh basil leaves (Thai basil or sweet Italian basil) (Vietnamese Summer Rolls)",
     "- 5 tsp fresh lime juice (Vietnamese Summer Rolls)",
     "- 25 fresh mint leaves (Vietnamese Summer Rolls)",
-    "- 1 tsp ginger juice (grate the ginger on a microplane, then squeeze out the juice) (Tangerines in Ginger Syrup)",
+    "- 1 green teabags (Viceroy's Old-Fashioned)",
     "- 8 medium shrimp (Vietnamese Summer Rolls)",
     "- 5 tsp mild red chili and garlic (Vietnamese Summer Rolls)",
-    "- 1 tsp orange blossom water (also called orange flower water or just orange water) (Tangerines in Ginger Syrup)",
-    "- 1 Tbsp pistachio nuts (Tangerines in Ginger Syrup)",
-    "- 1 1/2 Tbsp powdered sugar (Tangerines in Ginger Syrup)",
     "- 3 oz rice vermicelli (look for rice MaiFun at the Asian market) (Vietnamese Summer Rolls)",
     "- 1 1/4 tsp rice wine vinegar (Vietnamese Summer Rolls)",
     "- 5 Romaine or butter lettuce leaves (Vietnamese Summer Rolls)",
     "- 5 sheets round rice paper (Vietnamese Summer Rolls)",
-    "- 5 small tangerines (Satsumas are good) (Tangerines in Ginger Syrup)",
     "- 5 tsp sugar (Vietnamese Summer Rolls)",
     "- 10 thin slices cold pork roast (the Barbecued Pork from the Banh Mi with Viet Fries card) (Vietnamese Summer Rolls)",
     "- 2 1/2 tsp water (Vietnamese Summer Rolls)"
@@ -8097,6 +8203,10 @@
      "servings": 3
     },
     {
+     "id": "viceroys-old-fashioned",
+     "servings": 3
+    },
+    {
      "id": "vietnamese-summer-rolls",
      "servings": 3
     },
@@ -8116,6 +8226,7 @@
     "- 25 g active starter (Sourdough Bread)",
     "- 485 g all-purpose flour (Sourdough Bread, Sourdough Cinnamon Rolls, Sourdough Discard Waffles, Sourdough Sandwich Bread (Pullman))",
     "- 1 1/2 cup all-purpose flour (Sourdough Pancakes)",
+    "- 7/8 tsp Angostura orange bitters (Viceroy's Old-Fashioned)",
     "- 3 Tbsp apple cider vinegar (Sausages with Peaches and Pickled Chiles)",
     "- 1 Tbsp Asian sesame oil (Honey Soy Tuna with Asian Cucumber Salad)",
     "- 1 avocados (make sure they are ripe) (Guacamole)",
@@ -8134,10 +8245,12 @@
     "- 7/8 tsp black pepper (Banh Mi with Viet Fries, Savory Granola)",
     "- 3/4 cup black quinoa (Salmon and Quinoa)",
     "- 3 oz blue cheese (Steak Salad with Arugula and Blue Cheese)",
+    "- 86 ml boiling water (Viceroy's Old-Fashioned)",
     "- 18 oz boneless (Chicken Curry Roasted Acorn Squash)",
     "- 6 lb boneless pork loin (Banh Mi with Viet Fries)",
     "- 1 (2 lb) boneless salmon fillet (Asian Salmon)",
     "- 1/4 cup bottled sweet chili sauce (Mae Ploy brand recommended) (Vietnamese Summer Rolls)",
+    "- 198 ml bourbon (Viceroy's Old-Fashioned)",
     "- 1/4 cup brandy (Sangria)",
     "- 3/4 lb broccoli (Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 1/2 cup brown sugar (Asian Salmon, Pho Bo)",
@@ -8190,11 +8303,13 @@
     "- 1 bunch curly kale (Kale Salad with Lemon and Parmesan)",
     "- 3/8 tsp curry powder (Pumpkin Soup)",
     "- 3 lb daikon (Banh Mi with Viet Fries)",
+    "- 95 g dark brown sugar (Viceroy's Old-Fashioned)",
     "- 1 (14.5 oz) can diced tomatoes (Shrimp Fra Diavolo)",
     "- 1 (14 oz) can diced tomatoes (Spicy Ribeye Steaks)",
     "- 2 Tbsp Dijon mustard (Buffalo Wings, Quinoa Salad with Kale, Pine Nuts, and Parmesan, Steak Salad with Arugula and Blue Cheese)",
     "- 3 Tbsp distilled white vinegar (Sausages with Peaches and Pickled Chiles)",
     "- 3 dozen wings (Buffalo Wings)",
+    "- 4 dried bay leaves (Viceroy's Old-Fashioned)",
     "- 1/2 cup dried cranberries (Granola)",
     "- 1 1/4 tsp dried oregano (Savory Granola, Shrimp Fra Diavolo, Shrimp Saganaki)",
     "- 3/4 lb dried rice noodles (Pho Bo)",
@@ -8216,6 +8331,7 @@
     "- 3/4 cup extra-virgin olive oil (Chopped Kale with Hot Pepper Vinegar, Quinoa Salad with Kale, Pine Nuts, and Parmesan, Shrimp Saganaki, Spicy Ribeye Steaks, White Pizza (Ryan's))",
     "- 1/2 lb eye of round (Pho Bo)",
     "- 11 oz feta (Rustic Heirloom Polenta with Eggplant Sauce, Shrimp Saganaki, Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
+    "- 50 ml filtered water (Viceroy's Old-Fashioned)",
     "- 8 g fine sea salt (Sourdough Cinnamon Rolls, Sourdough Discard Waffles, Sourdough Sandwich Bread (Pullman))",
     "- 1/4 cup finely chopped fresh cilantro (Baja Fish Tacos and Slaw)",
     "- 1 Tbsp finely chopped fresh mint (Honey Soy Tuna with Asian Cucumber Salad)",
@@ -8266,6 +8382,7 @@
     "- 2 green onion (Banh Mi with Viet Fries)",
     "- 2 green onions (Pho Bo)",
     "- 2 Tbsp green onions (Shrimp in Tamarind Sauce)",
+    "- 1 green teabags (Viceroy's Old-Fashioned)",
     "- 1 1/2 tsp ground caraway (Chopped Kale with Hot Pepper Vinegar)",
     "- 1 1/4 tsp ground cinnamon (Granola with Quinoa and Cherries, Sourdough Cinnamon Rolls)",
     "- 1/4 tsp ground coriander (Seared Tuna with Citrus Soy)",
@@ -8746,6 +8863,10 @@
      "servings": 6
     },
     {
+     "id": "viceroys-old-fashioned",
+     "servings": 7
+    },
+    {
      "id": "vietnamese-summer-rolls",
      "servings": 4
     },
@@ -8765,6 +8886,7 @@
     "- 200 g active starter (Sourdough Bread)",
     "- 1944 g all-purpose flour (Sourdough Bread, Sourdough Cinnamon Rolls, Sourdough Discard Waffles, Sourdough Sandwich Bread (Pullman))",
     "- 2 cup all-purpose flour (Sourdough Pancakes)",
+    "- 2 tsp Angostura orange bitters (Viceroy's Old-Fashioned)",
     "- 2 Tbsp apple cider vinegar (Sausages with Peaches and Pickled Chiles)",
     "- 1 Tbsp Asian sesame oil (Honey Soy Tuna with Asian Cucumber Salad)",
     "- 8 avocados (make sure they are ripe) (Guacamole)",
@@ -8783,10 +8905,12 @@
     "- 1/2 tsp black pepper (Banh Mi with Viet Fries, Savory Granola)",
     "- 1 cup black quinoa (Salmon and Quinoa)",
     "- 2 oz blue cheese (Steak Salad with Arugula and Blue Cheese)",
+    "- 200 ml boiling water (Viceroy's Old-Fashioned)",
     "- 12 oz boneless (Chicken Curry Roasted Acorn Squash)",
     "- 2 lb boneless pork loin (Banh Mi with Viet Fries)",
     "- 1 (2 lb) boneless salmon fillet (Asian Salmon)",
     "- 1/4 cup bottled sweet chili sauce (Mae Ploy brand recommended) (Vietnamese Summer Rolls)",
+    "- 460 ml bourbon (Viceroy's Old-Fashioned)",
     "- 2 cup brandy (Sangria)",
     "- 1/2 lb broccoli (Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
     "- 3/4 cup brown sugar (Asian Salmon, Pho Bo)",
@@ -8839,11 +8963,13 @@
     "- 1 bunch curly kale (Kale Salad with Lemon and Parmesan)",
     "- 1 tsp curry powder (Pumpkin Soup)",
     "- 1 lb daikon (Banh Mi with Viet Fries)",
+    "- 220 g dark brown sugar (Viceroy's Old-Fashioned)",
     "- 1 (14.5 oz) can diced tomatoes (Shrimp Fra Diavolo)",
     "- 1 (14 oz) can diced tomatoes (Spicy Ribeye Steaks)",
     "- 2 Tbsp Dijon mustard (Buffalo Wings, Quinoa Salad with Kale, Pine Nuts, and Parmesan, Steak Salad with Arugula and Blue Cheese)",
     "- 2 Tbsp distilled white vinegar (Sausages with Peaches and Pickled Chiles)",
     "- 3 dozen wings (Buffalo Wings)",
+    "- 8 dried bay leaves (Viceroy's Old-Fashioned)",
     "- 2 cup dried cranberries (Granola)",
     "- 2 1/4 tsp dried oregano (Savory Granola, Shrimp Fra Diavolo, Shrimp Saganaki)",
     "- 2 lb dried rice noodles (Pho Bo)",
@@ -8865,6 +8991,7 @@
     "- 1 1/4 cup extra-virgin olive oil (Chopped Kale with Hot Pepper Vinegar, Quinoa Salad with Kale, Pine Nuts, and Parmesan, Shrimp Saganaki, Spicy Ribeye Steaks, White Pizza (Ryan's))",
     "- 1 lb eye of round (Pho Bo)",
     "- 9 oz feta (Rustic Heirloom Polenta with Eggplant Sauce, Shrimp Saganaki, Spinach, Broccoli, Cilantro Soup with Dukkah Roasted Chickpeas and Croutons)",
+    "- 115 ml filtered water (Viceroy's Old-Fashioned)",
     "- 23 g fine sea salt (Sourdough Cinnamon Rolls, Sourdough Discard Waffles, Sourdough Sandwich Bread (Pullman))",
     "- 1/4 cup finely chopped fresh cilantro (Baja Fish Tacos and Slaw)",
     "- 1 Tbsp finely chopped fresh mint (Honey Soy Tuna with Asian Cucumber Salad)",
@@ -8915,6 +9042,7 @@
     "- 1 green onion (Banh Mi with Viet Fries)",
     "- 4 green onions (Pho Bo)",
     "- 2 Tbsp green onions (Shrimp in Tamarind Sauce)",
+    "- 2 green teabags (Viceroy's Old-Fashioned)",
     "- 2 tsp ground caraway (Chopped Kale with Hot Pepper Vinegar)",
     "- 3 1/2 tsp ground cinnamon (Granola with Quinoa and Cherries, Sourdough Cinnamon Rolls)",
     "- 1/4 tsp ground coriander (Seared Tuna with Citrus Soy)",
