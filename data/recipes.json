@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "13b67d56764b",
+ "version": "6e109580187c",
  "updated": "2026-12-11",
  "count": 51,
  "categories": [
@@ -1099,7 +1099,13 @@
      "title": "Serving From a Batch",
      "html": "<ul><li>One drink is about 99 mL (about 96 g) of the batch.</li><li>Stir with ice and strain into a chilled Nick &amp; Nora glass, or pour over one large cube in a rocks glass. Shaking with ice works too.</li><li>Garnish with a fresh orange twist. No extra water; the ice does the diluting.</li></ul>"
     }
-   ]
+   ],
+   "image": {
+    "src": "art/barrel-bark-top-097b6f88.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "Watercolor of the Barrel Bark cocktail: an amber drink in a stemmed Nick and Nora glass with an orange peel twist on the rim, the name lettered across the top."
+   }
   },
   {
    "id": "brown-sugar-vanilla-chai-latte",
